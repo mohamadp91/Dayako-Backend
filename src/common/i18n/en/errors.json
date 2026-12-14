@@ -1,0 +1,32 @@
+{
+  "badRequest": "The request could not be processed.",
+  "unauthorized": "Authentication is required.",
+  "forbidden": "You do not have permission to do this.",
+  "notFound": "The requested resource was not found.",
+  "conflict": "The request conflicts with the current state of the resource.",
+  "payloadTooLarge": "The request body is too large.",
+  "tooManyRequests": "Too many requests. Please try again shortly.",
+  "corsNotAllowed": "This origin is not allowed.",
+  "internalServerError": "Something went wrong on our side. Please try again.",
+  "health": {
+    "notReady": "The service is not ready yet."
+  },
+  "db": {
+    "duplicateEntry": "A record with this {path} already exists.",
+    "foreignKeyConflict": "This record is linked to other data and cannot be changed this way."
+  },
+  "validation": {
+    "invalidInput": "The request data is invalid.",
+    "requiredField": "{path} is required",
+    "invalidType": "{path} has an invalid type",
+    "invalidFormat": "{path} has an invalid format",
+    "tooSmall": "{path} must be at least {minLength}",
+    "tooBig": "{path} must not exceed {maxLength}",
+    "invalidId": "The identifier is invalid",
+    "invalidFieldValue": "A field value is invalid",
+    "unknownField": "{path} is not an allowed field",
+    "invalidMobile": "The mobile number is invalid",
+    "invalidPageSize": "The page size is invalid",
+    "invalidCursor": "The pagination cursor is invalid"
+  }
+}

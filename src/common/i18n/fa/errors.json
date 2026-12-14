@@ -1,0 +1,32 @@
+{
+  "badRequest": "درخواست قابل پردازش نیست.",
+  "unauthorized": "برای ادامه، وارد حساب کاربری شوید.",
+  "forbidden": "شما اجازه‌ی انجام این کار را ندارید.",
+  "notFound": "مورد درخواستی پیدا نشد.",
+  "conflict": "درخواست با وضعیت فعلی تعارض دارد.",
+  "payloadTooLarge": "حجم درخواست بیش از حد مجاز است.",
+  "tooManyRequests": "تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره تلاش کنید.",
+  "corsNotAllowed": "دسترسی از این مبدأ مجاز نیست.",
+  "internalServerError": "مشکلی در سرور رخ داد؛ دوباره تلاش کنید.",
+  "health": {
+    "notReady": "سرویس هنوز آماده نیست."
+  },
+  "db": {
+    "duplicateEntry": "مورد دیگری با همین {path} از قبل ثبت شده است.",
+    "foreignKeyConflict": "این مورد به داده‌های دیگری وابسته است و به این شکل قابل تغییر نیست."
+  },
+  "validation": {
+    "invalidInput": "اطلاعات ارسالی معتبر نیست.",
+    "requiredField": "{path} الزامی است",
+    "invalidType": "نوع {path} معتبر نیست",
+    "invalidFormat": "قالب {path} معتبر نیست",
+    "tooSmall": "{path} نباید کمتر از {minLength} باشد",
+    "tooBig": "{path} نباید بیشتر از {maxLength} باشد",
+    "invalidId": "شناسه معتبر نیست",
+    "invalidFieldValue": "مقدار یکی از فیلدها معتبر نیست",
+    "unknownField": "فیلد {path} مجاز نیست",
+    "invalidMobile": "شماره‌ی موبایل معتبر نیست",
+    "invalidPageSize": "اندازه‌ی صفحه معتبر نیست",
+    "invalidCursor": "مکان‌نمای صفحه‌بندی معتبر نیست"
+  }
+}
