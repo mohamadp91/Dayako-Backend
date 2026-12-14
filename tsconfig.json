@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2023",
+    "strict": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "declaration": false,
+    "removeComments": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@api/*": ["src/api/*"],
+      "@common/*": ["src/common/*"]
+    },
+    "types": ["node"]
+  },
+  "ts-node": { "transpileOnly": true },
+  "include": ["src/**/*", "test/**/*", "drizzle.config.ts"]
+}

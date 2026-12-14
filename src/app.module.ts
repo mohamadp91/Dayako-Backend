@@ -1,0 +1,18 @@
+import { Module } from '@nestjs/common'
+
+import { HealthModule } from '@api/health/health.module'
+import { CustomConfigModule } from '@common/configuration'
+import { AppI18nModule } from '@common/i18n'
+import { AppLoggerModule } from '@common/logger'
+import { CustomThrottlerModule } from '@common/security'
+
+@Module({
+  imports: [
+    CustomConfigModule,
+    AppLoggerModule,
+    AppI18nModule,
+    CustomThrottlerModule,
+    HealthModule,
+  ],
+})
+export class AppModule {}

@@ -1,0 +1,6 @@
+{
+  "health": {
+    "liveSuccess": "The service is running.",
+    "readySuccess": "The service is ready."
+  }
+}

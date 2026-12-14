@@ -1,0 +1,33 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run test:integration
+      - run: npm run test:e2e
+      - run: npm run build
+      - name: Smoke test the built output
+        run: |
+          node dist/main.js &
+          pid=$!
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:3000/health/live >/dev/null && break; sleep 1; done
+          body=$(curl -s -H 'x-lang: fa' http://127.0.0.1:3000/api/v1/does-not-exist)
+          echo "$body"
+          kill $pid
+          echo "$body" | grep -q '"code":"NOT_FOUND"'
+          ! echo "$body" | grep -q 'errors\.'
+      - run: npm audit --audit-level=high
