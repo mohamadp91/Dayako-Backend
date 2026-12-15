@@ -1,7 +1,7 @@
+import { IncomingMessage } from 'node:http'
 import fastifyCookie from '@fastify/cookie'
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify'
 import { I18nService } from 'nestjs-i18n'
-import {IncomingMessage} from "node:http";
 
 import { ApiResponseInterceptor, takeSuccessStatus } from '@common/api'
 import type { AppConfig } from '@common/configuration'
@@ -16,7 +16,7 @@ export function createFastifyAdapter(config: AppConfig): FastifyAdapter {
     bodyLimit: config.bodyLimitBytes,
     trustProxy: config.trustProxy,
     requestTimeout: 30_000,
-    genReqId: (raw:IncomingMessage) => {
+    genReqId: (raw: IncomingMessage) => {
       // Normalize once so Fastify and pino-http agree on the same request id.
       const id = resolveRequestId(raw.headers['x-request-id'])
       raw.headers['x-request-id'] = id

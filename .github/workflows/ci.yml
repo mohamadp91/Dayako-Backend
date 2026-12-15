@@ -17,7 +17,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: dayako
-        ports: ['5432:5432']
+        ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s
           --health-timeout 5s --health-retries 10
@@ -39,7 +39,7 @@ jobs:
         env:
           DB: postgres
           DB_HOST: localhost
-          DB_PORT: '5432'
+          DB_PORT: "5432"
           DB_NAME: dayako
           DB_APP_USERNAME: postgres
           DB_PASSWORD: postgres
