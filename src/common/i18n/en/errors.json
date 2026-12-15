@@ -28,5 +28,22 @@
     "invalidMobile": "The mobile number is invalid",
     "invalidPageSize": "The page size is invalid",
     "invalidCursor": "The pagination cursor is invalid"
+  },
+  "users": {
+    "notFound": "The user was not found.",
+    "addressNotFound": "The address was not found.",
+    "addressLimitReached": "You can save at most 10 addresses.",
+    "blocked": "This account is blocked. Please contact support.",
+    "cannotModifySelf": "You cannot change your own status or role."
+  },
+  "session": {
+    "unauthorized": "Please sign in to continue.",
+    "invalidOtp": "The verification code is wrong or has expired.",
+    "invalidRefreshToken": "Your session has ended. Please sign in again.",
+    "csrfInvalid": "The request could not be verified. Reload the page and try again.",
+    "refreshInProgress": "The session is being renewed. Try again in a moment.",
+    "otpCooldown": "Please wait {seconds} seconds before asking for another code.",
+    "otpRateLimited": "Too many codes were requested. Please try again later.",
+    "smsUnavailable": "We could not send the SMS. Please try again shortly."
   }
 }

@@ -6,6 +6,7 @@ import { ZodError } from 'zod'
 
 import { createTranslator, type Translate } from '@common/i18n'
 import type { ILogger } from '@common/logger'
+import { getAuthUser } from '@common/security'
 import { translateZodIssues } from '@common/validations'
 
 import { AppError } from './app-error'
@@ -54,13 +55,12 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     const view = this.describe(exception, createTranslator(this.i18n, lang))
 
     if (view.unexpected || view.status >= 500) {
-      const user = (request as unknown as { user?: { id?: string } }).user
       this.logger.error('The request failed', {
         module: 'GlobalExceptionFilter',
         operation: 'handle',
         event: 'http.error',
         requestId: request.id,
-        userId: user?.id,
+        userId: getAuthUser(request)?.id,
         err: exception,
       })
     }
@@ -95,7 +95,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException) {
       const status = exception.getStatus()
       const body = exception.getResponse()
-      const fields =
+      const fields: { message?: unknown; error?: unknown } =
         typeof body === 'object' && body !== null
           ? (body as { message?: unknown; error?: unknown })
           : { message: body }
@@ -123,7 +123,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       }
     }
 
-    const clientStatus = clientErrorStatus(exception)
+    const clientStatus = clientErrorStatus(exception) // Fastify parser and body-limit errors
     if (clientStatus !== undefined) {
       const defaults = STATUS_DEFAULTS[clientStatus] ?? STATUS_DEFAULTS[400] ?? INTERNAL
       return {

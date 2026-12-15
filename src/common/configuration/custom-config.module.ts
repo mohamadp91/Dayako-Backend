@@ -9,7 +9,7 @@ import { NestConfigProvider } from './nest-config.provider'
 
 @Global()
 @Module({
-  imports: [ConfigModule.forRoot({ cache: true, envFilePath: envFilePath() })],
+  imports: [ConfigModule.forRoot({ envFilePath: envFilePath() })],
   providers: [
     { provide: CONFIG_PROVIDER, useClass: NestConfigProvider },
     {

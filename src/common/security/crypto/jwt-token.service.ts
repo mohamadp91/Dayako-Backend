@@ -1,11 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common'
 import jwt from 'jsonwebtoken'
 
-import type { ConfigProvider } from '@common/configuration'
-import { getSigningSecret, getVerificationSecrets } from '@common/configuration'
-import { CONFIG_PROVIDER } from '@common/di'
-import { ValidationError } from '@common/errors'
-
+import type { ConfigProvider } from '../../configuration/config.provider'
+import { getSigningSecret, getVerificationSecrets } from '../../configuration/secrets'
+import { CONFIG_PROVIDER } from '../../di/common.tokens'
+import { ValidationError } from '../../errors/app-error'
 import type { AccessClaims, ITokenService } from './crypto.interfaces'
 
 const ISSUER = 'dayako-api'
@@ -20,7 +19,7 @@ export class InvalidTokenError extends ValidationError {
 @Injectable()
 export class JwtTokenService implements ITokenService {
   constructor(@Inject(CONFIG_PROVIDER) private readonly config: ConfigProvider) {
-    getSigningSecret(config, 'ACCESS_TOKEN_SECRET')
+    getSigningSecret(config, 'ACCESS_TOKEN_SECRET') // fail at boot when missing or weak
   }
 
   signAccess(claims: AccessClaims, expiresInSeconds: number): string {
@@ -41,7 +40,7 @@ export class JwtTokenService implements ITokenService {
     for (const secret of getVerificationSecrets(this.config, 'ACCESS_TOKEN_SECRET')) {
       try {
         const payload = jwt.verify(token, secret, {
-          algorithms: ['HS256'],
+          algorithms: ['HS256'], // never an algorithm chosen by the token
           issuer: ISSUER,
           audience: AUDIENCE,
         })
@@ -53,7 +52,9 @@ export class JwtTokenService implements ITokenService {
         ) {
           return { sub: payload.sub, sid: payload.sid }
         }
-      } catch {}
+      } catch {
+        // try the previous secret, if any
+      }
     }
     throw new InvalidTokenError()
   }

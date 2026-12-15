@@ -13,5 +13,6 @@ export interface AccessClaims {
 
 export interface ITokenService {
   signAccess(claims: AccessClaims, expiresInSeconds: number): string
+  /** Throws InvalidTokenError for every failure cause. */
   verifyAccess(token: string): AccessClaims
 }

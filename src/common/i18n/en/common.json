@@ -2,5 +2,27 @@
   "health": {
     "liveSuccess": "The service is running.",
     "readySuccess": "The service is ready."
+  },
+  "users": {
+    "meSuccess": "Profile loaded.",
+    "profileUpdateSuccess": "Profile updated.",
+    "addressListSuccess": "Addresses loaded.",
+    "addressCreateSuccess": "Address added.",
+    "addressUpdateSuccess": "Address updated.",
+    "addressDeleteSuccess": "Address deleted.",
+    "adminListSuccess": "Users loaded.",
+    "adminDetailSuccess": "User loaded.",
+    "statusUpdateSuccess": "User status updated.",
+    "roleUpdateSuccess": "User role updated.",
+    "noteUpdateSuccess": "Note saved.",
+    "staffCreateSuccess": "Staff member saved."
+  },
+  "session": {
+    "otpRequestSuccess": "A verification code was sent.",
+    "loginSuccess": "You are signed in.",
+    "refreshSuccess": "Session renewed.",
+    "logoutSuccess": "You are signed out.",
+    "logoutAllSuccess": "All your sessions were ended.",
+    "csrfSuccess": "Token issued."
   }
 }

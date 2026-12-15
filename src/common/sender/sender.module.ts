@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common'
 
 import type { AppConfig, ConfigProvider } from '@common/configuration'
-import { APP_CONFIG, APP_LOGGER_SERVICE, CONFIG_PROVIDER, SMS_SENDER } from '@common/di'
 import type { ILogger } from '@common/logger'
 
+import { APP_CONFIG, APP_LOGGER_SERVICE, CONFIG_PROVIDER, SMS_SENDER } from '../di/common.tokens'
 import { HttpSmsSender } from './http-sms.sender'
 import { LogSmsSender } from './log-sms.sender'
 import { MemorySmsSender } from './memory-sms.sender'

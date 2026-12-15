@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common'
 
-import { HASH_GENERATOR, TOKEN_SERVICE } from '@common/di'
-
+import { HASH_GENERATOR, TOKEN_SERVICE } from '../../di/common.tokens'
 import { JwtTokenService } from './jwt-token.service'
 import { NodeHashGenerator } from './node-hash-generator'
 

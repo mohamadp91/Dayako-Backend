@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { normalizeDigits, normalizeLetters } from './normalize'
 
-const requiredOrType = (issue: { input?: unknown }): string =>
+export const requiredOrType = (issue: { input?: unknown }): string =>
   issue.input === undefined ? 'errors.validation.requiredField' : 'errors.validation.invalidType'
 
 export const uuidSchema = z.uuid({ error: 'errors.validation.invalidId' })

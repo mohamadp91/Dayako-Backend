@@ -3,6 +3,7 @@ import { Throttle } from '@nestjs/throttler'
 import { z } from 'zod'
 
 import { ok } from '@common/api'
+import { Public } from '@common/decorator'
 import { ConflictError } from '@common/errors'
 import { requiredText, ZodValidationPipe } from '@common/validations'
 
@@ -16,6 +17,7 @@ const itemPipe = new ZodValidationPipe(itemSchema)
 
 // Test-only controller: there are no features yet, so this exercises the global pipeline.
 @Controller('probe')
+@Public()
 class ProbeController {
   @Post('items')
   createController(@Body(itemPipe) body: z.output<typeof itemSchema>) {

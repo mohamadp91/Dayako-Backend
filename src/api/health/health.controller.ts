@@ -3,11 +3,13 @@ import { SkipThrottle } from '@nestjs/throttler'
 
 import { ok } from '@common/api'
 import type { IDatabaseHealth } from '@common/db'
+import { Public } from '@common/decorator'
 import { DATABASE_HEALTH } from '@common/di'
 
 import { HealthNotReadyError } from './health.errors'
 
 @Controller('health')
+@Public()
 @SkipThrottle()
 export class HealthController {
   constructor(@Inject(DATABASE_HEALTH) private readonly database: IDatabaseHealth) {}
