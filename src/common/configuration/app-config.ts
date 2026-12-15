@@ -7,6 +7,8 @@ export type NodeEnv = (typeof NODE_ENVS)[number]
 export const LOCALES = ['en', 'fa'] as const
 export type Locale = (typeof LOCALES)[number]
 export const LOG_LEVELS = ['trace', 'debug', 'info', 'warn', 'error', 'fatal', 'silent'] as const
+export const SMS_DRIVERS = ['memory', 'log', 'http'] as const
+export type SmsDriver = (typeof SMS_DRIVERS)[number]
 
 const nonEmpty = z.string().min(1)
 const port = z.coerce.number().int().min(1).max(65_535)
@@ -25,11 +27,51 @@ const postgresSchema = z.object({
 
 const pgliteSchema = z.object({
   engine: z.literal('pglite'),
-  dataDir: nonEmpty.optional(),
+  dataDir: nonEmpty.optional(), // omitted: in-memory
 })
 
 export const databaseConfigSchema = z.discriminatedUnion('engine', [postgresSchema, pgliteSchema])
 export type DatabaseConfig = z.infer<typeof databaseConfigSchema>
+
+const isRegex = (value: string): boolean => {
+  try {
+    new RegExp(value)
+    return true
+  } catch {
+    return false
+  }
+}
+
+const headersSchema = z
+  .string()
+  .optional()
+  .transform((raw, ctx): Record<string, string> => {
+    if (raw === undefined) return {}
+    try {
+      const parsed = z.record(z.string(), z.string()).safeParse(JSON.parse(raw))
+      if (parsed.success) return parsed.data
+    } catch {
+      // not JSON: reported below
+    }
+    ctx.addIssue({ code: 'custom', message: 'must be a JSON object whose values are strings' })
+    return z.NEVER
+  })
+
+const smsHttpSchema = z.object({
+  url: z.url(),
+  method: z.enum(['GET', 'POST', 'PUT']).default('POST'),
+  contentType: z.enum(['json', 'form']).default('json'),
+  headers: headersSchema,
+  body: z.string().max(2000).optional(),
+  sender: nonEmpty.max(64).optional(),
+  successPattern: z
+    .string()
+    .max(200)
+    .refine(isRegex, 'must be a valid regular expression')
+    .optional(),
+  timeoutMs: z.coerce.number().int().min(500).max(30_000).default(5000),
+})
+export type SmsHttpConfig = z.output<typeof smsHttpSchema>
 
 const appConfigSchema = z
   .object({
@@ -44,14 +86,26 @@ const appConfigSchema = z
     frontendUrl: origin.optional(),
     frontendUrlDev: origin.optional(),
     throttleEnabled: z.stringbool().default(true),
+    cookieDomain: nonEmpty.optional(),
+    smsDriver: z.enum(SMS_DRIVERS).default('memory'),
+    smsHttp: smsHttpSchema.optional(),
     database: databaseConfigSchema,
   })
   .superRefine((config, ctx) => {
     const add = (path: string, message: string) =>
       ctx.addIssue({ code: 'custom', path: [path], message })
 
+    if (config.smsDriver === 'http' && !config.smsHttp) {
+      add('SMS_HTTP_URL', 'SMS_HTTP_URL is required when SMS_DRIVER is http')
+    }
+
     if (config.nodeEnv === 'production') {
       if (!config.frontendUrl) add('FRONTEND_URL', 'FRONTEND_URL is required in production')
+      if (config.smsDriver !== 'http') {
+        add('SMS_DRIVER', 'SMS_DRIVER must be http in production')
+      } else if (config.smsHttp && !config.smsHttp.url.startsWith('https://')) {
+        add('SMS_HTTP_URL', 'SMS_HTTP_URL must use https in production')
+      }
       if (config.database.engine !== 'postgres') {
         add('DB', 'DB must be postgres in production')
       } else {
@@ -93,6 +147,16 @@ const ENV_NAMES: Record<string, string> = {
   frontendUrl: 'FRONTEND_URL',
   frontendUrlDev: 'FRONTEND_URL_DEV',
   throttleEnabled: 'THROTTLE_ENABLED',
+  cookieDomain: 'COOKIE_DOMAIN',
+  smsDriver: 'SMS_DRIVER',
+  'smsHttp.url': 'SMS_HTTP_URL',
+  'smsHttp.method': 'SMS_HTTP_METHOD',
+  'smsHttp.contentType': 'SMS_HTTP_CONTENT_TYPE',
+  'smsHttp.headers': 'SMS_HTTP_HEADERS',
+  'smsHttp.body': 'SMS_HTTP_BODY',
+  'smsHttp.sender': 'SMS_SENDER_NUMBER',
+  'smsHttp.successPattern': 'SMS_HTTP_SUCCESS_PATTERN',
+  'smsHttp.timeoutMs': 'SMS_HTTP_TIMEOUT_MS',
   database: 'DB',
   'database.engine': 'DB',
   'database.host': 'DB_HOST',
@@ -131,6 +195,20 @@ function readEnvObject(get: EnvReader): Record<string, unknown> {
     frontendUrl: read('FRONTEND_URL'),
     frontendUrlDev: read('FRONTEND_URL_DEV'),
     throttleEnabled: read('THROTTLE_ENABLED'),
+    cookieDomain: read('COOKIE_DOMAIN'),
+    smsDriver: read('SMS_DRIVER'),
+    smsHttp: read('SMS_HTTP_URL')
+      ? {
+          url: read('SMS_HTTP_URL'),
+          method: read('SMS_HTTP_METHOD'),
+          contentType: read('SMS_HTTP_CONTENT_TYPE'),
+          headers: read('SMS_HTTP_HEADERS'),
+          body: read('SMS_HTTP_BODY'),
+          sender: read('SMS_SENDER_NUMBER'),
+          successPattern: read('SMS_HTTP_SUCCESS_PATTERN'),
+          timeoutMs: read('SMS_HTTP_TIMEOUT_MS'),
+        }
+      : undefined,
     database:
       engine === 'postgres'
         ? {

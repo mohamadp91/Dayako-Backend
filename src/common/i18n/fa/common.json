@@ -2,5 +2,27 @@
   "health": {
     "liveSuccess": "سرویس در حال اجراست.",
     "readySuccess": "سرویس آماده‌ی پاسخ‌گویی است."
+  },
+  "users": {
+    "meSuccess": "پروفایل دریافت شد.",
+    "profileUpdateSuccess": "پروفایل به‌روزرسانی شد.",
+    "addressListSuccess": "آدرس‌ها دریافت شد.",
+    "addressCreateSuccess": "آدرس افزوده شد.",
+    "addressUpdateSuccess": "آدرس به‌روزرسانی شد.",
+    "addressDeleteSuccess": "آدرس حذف شد.",
+    "adminListSuccess": "فهرست کاربران دریافت شد.",
+    "adminDetailSuccess": "اطلاعات کاربر دریافت شد.",
+    "statusUpdateSuccess": "وضعیت کاربر به‌روزرسانی شد.",
+    "roleUpdateSuccess": "نقش کاربر به‌روزرسانی شد.",
+    "noteUpdateSuccess": "یادداشت ذخیره شد.",
+    "staffCreateSuccess": "عضو تیم ذخیره شد."
+  },
+  "session": {
+    "otpRequestSuccess": "کد تأیید پیامک شد.",
+    "loginSuccess": "وارد حساب خود شدید.",
+    "refreshSuccess": "نشست شما تمدید شد.",
+    "logoutSuccess": "از حساب خود خارج شدید.",
+    "logoutAllSuccess": "همه‌ی نشست‌های شما بسته شد.",
+    "csrfSuccess": "توکن صادر شد."
   }
 }
