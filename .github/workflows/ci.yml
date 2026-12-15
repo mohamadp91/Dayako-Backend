@@ -7,6 +7,20 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      ACCESS_TOKEN_SECRET_CURRENT: ci-access-secret-current-0123456789abcdef
+      CSRF_TOKEN_SECRET_CURRENT: ci-csrf-secret-current-0123456789abcdef
+      OTP_HASH_SECRET: ci-otp-hash-secret-0123456789abcdef0123
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: dayako
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,8 +33,24 @@ jobs:
       - run: npm run test:unit
       - run: npm run test:integration
       - run: npm run test:e2e
+      - name: Migrations match the models
+        run: npm run db:check
+      - name: E2E on real PostgreSQL
+        env:
+          DB: postgres
+          DB_HOST: localhost
+          DB_PORT: '5432'
+          DB_NAME: dayako
+          DB_APP_USERNAME: postgres
+          DB_PASSWORD: postgres
+          POSTGRES_ADMIN_PASSWORD: postgres
+        run: |
+          npx drizzle-kit migrate
+          npm run test:e2e
       - run: npm run build
       - name: Smoke test the built output
+        env:
+          SMS_DRIVER: memory
         run: |
           node dist/main.js &
           pid=$!
