@@ -36,6 +36,24 @@
     "blocked": "This account is blocked. Please contact support.",
     "cannotModifySelf": "You cannot change your own status or role."
   },
+  "catalog": {
+    "categoryNotFound": "The category was not found.",
+    "brandNotFound": "The brand was not found.",
+    "modelNotFound": "The vehicle model was not found.",
+    "invalidParent": "This category cannot have that parent.",
+    "invalidYearRange": "The end year cannot be before the start year.",
+    "invalidImage": "The image is missing, too large, or not a JPEG, PNG or WebP file.",
+    "productNotFound": "The product was not found.",
+    "productImageNotFound": "The product image was not found.",
+    "invalidPrice": "The price is not valid: it must be a whole number of toman, and the old price must be higher than the price.",
+    "imageLimit": "A product can have at most 10 images.",
+    "insufficientStock": "There is not enough stock.",
+    "reservationReleased": "The stock reservation for this order was already released.",
+    "garageVehicleNotFound": "The car was not found.",
+    "garageLimit": "You can save at most 5 cars.",
+    "vehicleYearUnsupported": "This model was not produced in that year.",
+    "favoriteLimit": "You can have at most 500 favorites."
+  },
   "session": {
     "unauthorized": "Please sign in to continue.",
     "invalidOtp": "The verification code is wrong or has expired.",

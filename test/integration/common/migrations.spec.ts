@@ -19,6 +19,17 @@ describe('Database: migrations on PGlite (integration)', () => {
         'session_otp_challenges',
         'session_sessions',
         'session_refresh_tokens',
+        'catalog_categories',
+        'catalog_brands',
+        'catalog_vehicle_models',
+        'catalog_products',
+        'catalog_product_images',
+        'catalog_product_specs',
+        'catalog_product_fitments',
+        'catalog_product_labels',
+        'catalog_stock_reservations',
+        'catalog_favorites',
+        'catalog_garage_vehicles',
       ]),
     )
     await handle.close()

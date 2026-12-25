@@ -1,0 +1,6 @@
+export { default as AdminCatalogController } from './admin-catalog.controller'
+export { default as AdminProductsController } from './admin-products.controller'
+export { default as CatalogController } from './catalog.controller'
+export { default as MyCatalogController } from './my-catalog.controller'
+export { default as ProductsController } from './products.controller'
+export { default as SearchController } from './search.controller'

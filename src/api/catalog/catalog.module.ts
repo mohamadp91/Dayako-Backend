@@ -1,0 +1,61 @@
+import { Module } from '@nestjs/common'
+
+import { DatabaseModule } from '@common/db'
+import { StorageModule } from '@common/storage'
+
+import { RELEASE_STOCK, RESERVE_STOCK } from './application'
+import {
+  BRAND_REPOSITORY,
+  BrandRepository,
+  CATALOG_SETTINGS,
+  CATEGORY_REPOSITORY,
+  CatalogUseCaseProviders,
+  CategoryRepository,
+  ConfigCatalogSettings,
+  FAVORITE_REPOSITORY,
+  FavoriteRepository,
+  GARAGE_REPOSITORY,
+  GarageRepository,
+  PRODUCT_QUERY_REPOSITORY,
+  PRODUCT_REPOSITORY,
+  ProductQueryRepository,
+  ProductRepository,
+  STOCK_REPOSITORY,
+  StockRepository,
+  VEHICLE_MODEL_REPOSITORY,
+  VehicleModelRepository,
+} from './infrastructure'
+import {
+  AdminCatalogController,
+  AdminProductsController,
+  CatalogController,
+  MyCatalogController,
+  ProductsController,
+  SearchController,
+} from './presentation'
+
+@Module({
+  imports: [DatabaseModule, StorageModule],
+  controllers: [
+    CatalogController,
+    AdminCatalogController,
+    ProductsController,
+    AdminProductsController,
+    SearchController,
+    MyCatalogController,
+  ],
+  providers: [
+    { provide: CATEGORY_REPOSITORY, useClass: CategoryRepository },
+    { provide: BRAND_REPOSITORY, useClass: BrandRepository },
+    { provide: VEHICLE_MODEL_REPOSITORY, useClass: VehicleModelRepository },
+    { provide: PRODUCT_REPOSITORY, useClass: ProductRepository },
+    { provide: PRODUCT_QUERY_REPOSITORY, useClass: ProductQueryRepository },
+    { provide: STOCK_REPOSITORY, useClass: StockRepository },
+    { provide: FAVORITE_REPOSITORY, useClass: FavoriteRepository },
+    { provide: GARAGE_REPOSITORY, useClass: GarageRepository },
+    { provide: CATALOG_SETTINGS, useClass: ConfigCatalogSettings },
+    ...CatalogUseCaseProviders,
+  ],
+  exports: [RESERVE_STOCK, RELEASE_STOCK],
+})
+export class CatalogModule {}
