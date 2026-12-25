@@ -8,6 +8,34 @@
       "when": 1797375159857,
       "tag": "0000_luxuriant_quasimodo",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798231409059,
+      "tag": "0001_catalog_taxonomy",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798235286410,
+      "tag": "0002_catalog_products",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798236466660,
+      "tag": "0003_pg_trgm",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798236492841,
+      "tag": "0004_catalog_search",
+      "breakpoints": true
     }
   ]
 }

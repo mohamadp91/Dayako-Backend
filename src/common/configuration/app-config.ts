@@ -9,6 +9,7 @@ export type Locale = (typeof LOCALES)[number]
 export const LOG_LEVELS = ['trace', 'debug', 'info', 'warn', 'error', 'fatal', 'silent'] as const
 export const SMS_DRIVERS = ['memory', 'log', 'http'] as const
 export type SmsDriver = (typeof SMS_DRIVERS)[number]
+export const STORAGE_DRIVERS = ['memory', 's3'] as const
 
 const nonEmpty = z.string().min(1)
 const port = z.coerce.number().int().min(1).max(65_535)
@@ -73,6 +74,15 @@ const smsHttpSchema = z.object({
 })
 export type SmsHttpConfig = z.output<typeof smsHttpSchema>
 
+const s3Schema = z.object({
+  endpoint: z.url(),
+  region: nonEmpty.default('us-east-1'),
+  bucket: nonEmpty,
+  publicUrl: z.url(),
+  forcePathStyle: z.stringbool().default(true),
+})
+export type S3Config = z.output<typeof s3Schema>
+
 const appConfigSchema = z
   .object({
     nodeEnv: z.enum(NODE_ENVS).default('development'),
@@ -89,6 +99,8 @@ const appConfigSchema = z
     cookieDomain: nonEmpty.optional(),
     smsDriver: z.enum(SMS_DRIVERS).default('memory'),
     smsHttp: smsHttpSchema.optional(),
+    storageDriver: z.enum(STORAGE_DRIVERS).default('memory'),
+    s3: s3Schema.optional(),
     database: databaseConfigSchema,
   })
   .superRefine((config, ctx) => {
@@ -99,7 +111,13 @@ const appConfigSchema = z
       add('SMS_HTTP_URL', 'SMS_HTTP_URL is required when SMS_DRIVER is http')
     }
 
+    if (config.storageDriver === 's3' && !config.s3) {
+      add('S3_ENDPOINT', 'S3_ENDPOINT is required when STORAGE_DRIVER is s3')
+    }
+
     if (config.nodeEnv === 'production') {
+      if (config.storageDriver !== 's3')
+        add('STORAGE_DRIVER', 'STORAGE_DRIVER must be s3 in production')
       if (!config.frontendUrl) add('FRONTEND_URL', 'FRONTEND_URL is required in production')
       if (config.smsDriver !== 'http') {
         add('SMS_DRIVER', 'SMS_DRIVER must be http in production')
@@ -157,6 +175,12 @@ const ENV_NAMES: Record<string, string> = {
   'smsHttp.sender': 'SMS_SENDER_NUMBER',
   'smsHttp.successPattern': 'SMS_HTTP_SUCCESS_PATTERN',
   'smsHttp.timeoutMs': 'SMS_HTTP_TIMEOUT_MS',
+  storageDriver: 'STORAGE_DRIVER',
+  's3.endpoint': 'S3_ENDPOINT',
+  's3.region': 'S3_REGION',
+  's3.bucket': 'S3_BUCKET',
+  's3.publicUrl': 'S3_PUBLIC_URL',
+  's3.forcePathStyle': 'S3_FORCE_PATH_STYLE',
   database: 'DB',
   'database.engine': 'DB',
   'database.host': 'DB_HOST',
@@ -207,6 +231,16 @@ function readEnvObject(get: EnvReader): Record<string, unknown> {
           sender: read('SMS_SENDER_NUMBER'),
           successPattern: read('SMS_HTTP_SUCCESS_PATTERN'),
           timeoutMs: read('SMS_HTTP_TIMEOUT_MS'),
+        }
+      : undefined,
+    storageDriver: read('STORAGE_DRIVER'),
+    s3: read('S3_ENDPOINT')
+      ? {
+          endpoint: read('S3_ENDPOINT'),
+          region: read('S3_REGION'),
+          bucket: read('S3_BUCKET'),
+          publicUrl: read('S3_PUBLIC_URL'),
+          forcePathStyle: read('S3_FORCE_PATH_STYLE'),
         }
       : undefined,
     database:

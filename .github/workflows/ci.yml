@@ -11,6 +11,9 @@ jobs:
       ACCESS_TOKEN_SECRET_CURRENT: ci-access-secret-current-0123456789abcdef
       CSRF_TOKEN_SECRET_CURRENT: ci-csrf-secret-current-0123456789abcdef
       OTP_HASH_SECRET: ci-otp-hash-secret-0123456789abcdef0123
+      STORAGE_DRIVER: memory
+      CATALOG_MAX_IMAGE_BYTES: "5242880"
+      CATALOG_UPLOAD_URL_TTL_SECONDS: "300"
     services:
       postgres:
         image: postgres:17

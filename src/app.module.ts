@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common'
 
+import { CatalogModule } from '@api/catalog/catalog.module'
 import { HealthModule } from '@api/health/health.module'
 import { SessionModule } from '@api/session/session.module'
 import { UsersModule } from '@api/users/users.module'
@@ -17,6 +18,7 @@ import { CustomThrottlerModule } from '@common/security'
     HealthModule,
     UsersModule,
     SessionModule,
+    CatalogModule,
   ],
 })
 export class AppModule {}
