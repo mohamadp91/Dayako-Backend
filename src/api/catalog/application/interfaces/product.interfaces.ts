@@ -9,6 +9,7 @@ import type {
   ProductDetail,
   ProductFitment,
   ProductLabel,
+  ProductSnapshot,
   ProductSpec,
   SearchSort,
   StockItem,
@@ -48,6 +49,10 @@ export type CreateProductCommand = ProductCommand & { stock?: number }
 export type StockCommand = { mode: 'set' | 'adjust'; quantity: number }
 export interface IListProducts {
   execute(query: PublicProductQuery): Promise<{ items: ProductCard[]; nextCursor: string | null }>
+}
+
+export interface ILookupProducts {
+  execute(ids: string[]): Promise<ProductSnapshot[]>
 }
 export interface IGetProduct {
   execute(slug: string): Promise<ProductDetail>

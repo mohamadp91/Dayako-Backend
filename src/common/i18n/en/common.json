@@ -57,6 +57,25 @@
     "vehicleUpdateSuccess": "Car updated.",
     "vehicleRemoveSuccess": "Car removed."
   },
+  "orders": {
+    "cartSuccess": "Cart loaded.",
+    "cartItemAddSuccess": "Added to the cart.",
+    "cartItemSetSuccess": "Cart updated.",
+    "cartItemRemoveSuccess": "Removed from the cart.",
+    "cartClearSuccess": "Cart emptied.",
+    "orderPlaceSuccess": "Order placed.",
+    "orderListSuccess": "Orders loaded.",
+    "orderSuccess": "Order loaded.",
+    "orderCancelSuccess": "Order cancelled.",
+    "orderShipSuccess": "Order marked as shipped.",
+    "orderDeliverSuccess": "Order marked as delivered."
+  },
+  "shipping": {
+    "courierListSuccess": "Couriers loaded.",
+    "courierCreateSuccess": "Courier created.",
+    "courierUpdateSuccess": "Courier updated.",
+    "courierDeleteSuccess": "Courier deleted."
+  },
   "session": {
     "otpRequestSuccess": "A verification code was sent.",
     "loginSuccess": "You are signed in.",

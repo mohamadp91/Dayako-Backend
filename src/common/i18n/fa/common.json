@@ -57,6 +57,25 @@
     "vehicleUpdateSuccess": "خودرو به‌روزرسانی شد.",
     "vehicleRemoveSuccess": "خودرو حذف شد."
   },
+  "orders": {
+    "cartSuccess": "سبد خرید دریافت شد.",
+    "cartItemAddSuccess": "به سبد خرید افزوده شد.",
+    "cartItemSetSuccess": "سبد خرید به‌روزرسانی شد.",
+    "cartItemRemoveSuccess": "از سبد خرید حذف شد.",
+    "cartClearSuccess": "سبد خرید خالی شد.",
+    "orderPlaceSuccess": "سفارش ثبت شد.",
+    "orderListSuccess": "سفارش‌ها دریافت شد.",
+    "orderSuccess": "سفارش دریافت شد.",
+    "orderCancelSuccess": "سفارش لغو شد.",
+    "orderShipSuccess": "سفارش ارسال شد.",
+    "orderDeliverSuccess": "سفارش تحویل داده شد."
+  },
+  "shipping": {
+    "courierListSuccess": "پیک‌ها دریافت شد.",
+    "courierCreateSuccess": "پیک ایجاد شد.",
+    "courierUpdateSuccess": "پیک به‌روزرسانی شد.",
+    "courierDeleteSuccess": "پیک حذف شد."
+  },
   "session": {
     "otpRequestSuccess": "کد تأیید پیامک شد.",
     "loginSuccess": "وارد حساب خود شدید.",

@@ -45,3 +45,4 @@ export const LIST_MY_VEHICLES = createToken<I.IListMyVehicles>('LIST_MY_VEHICLES
 export const ADD_MY_VEHICLE = createToken<I.IAddMyVehicle>('ADD_MY_VEHICLE')
 export const UPDATE_MY_VEHICLE = createToken<I.IUpdateMyVehicle>('UPDATE_MY_VEHICLE')
 export const REMOVE_MY_VEHICLE = createToken<I.IRemoveMyVehicle>('REMOVE_MY_VEHICLE')
+export const LOOKUP_PRODUCTS = createToken<I.ILookupProducts>('LOOKUP_PRODUCTS')

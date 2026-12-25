@@ -3,7 +3,7 @@ import { Module } from '@nestjs/common'
 import { DatabaseModule } from '@common/db'
 import { StorageModule } from '@common/storage'
 
-import { RELEASE_STOCK, RESERVE_STOCK } from './application'
+import { LOOKUP_PRODUCTS, RELEASE_STOCK, RESERVE_STOCK } from './application'
 import {
   BRAND_REPOSITORY,
   BrandRepository,
@@ -56,6 +56,6 @@ import {
     { provide: CATALOG_SETTINGS, useClass: ConfigCatalogSettings },
     ...CatalogUseCaseProviders,
   ],
-  exports: [RESERVE_STOCK, RELEASE_STOCK],
+  exports: [RESERVE_STOCK, RELEASE_STOCK, LOOKUP_PRODUCTS],
 })
 export class CatalogModule {}

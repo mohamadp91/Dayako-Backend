@@ -54,6 +54,22 @@
     "vehicleYearUnsupported": "This model was not produced in that year.",
     "favoriteLimit": "You can have at most 500 favorites."
   },
+  "orders": {
+    "orderNotFound": "The order was not found.",
+    "addressNotFound": "The address was not found.",
+    "cartEmpty": "The cart is empty.",
+    "cartLimit": "The cart is full.",
+    "itemUnavailable": "A product in the cart is no longer available.",
+    "codNotAvailable": "Cash on delivery is only available in Tehran.",
+    "invalidTransition": "The order cannot move to that status from its current one.",
+    "cannotCancel": "This order can no longer be cancelled by you. Please contact support.",
+    "concurrentChange": "The order was changed at the same time. Please try again.",
+    "totalTooLarge": "The order total is too large."
+  },
+  "shipping": {
+    "courierNotFound": "The courier was not found.",
+    "courierInactive": "The courier is not active."
+  },
   "session": {
     "unauthorized": "Please sign in to continue.",
     "invalidOtp": "The verification code is wrong or has expired.",

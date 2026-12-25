@@ -7,6 +7,7 @@ import type {
   PriceChange,
   ProductFilter,
   ProductImage,
+  ProductSnapshot,
   ProductSummary,
   ProductView,
   ReserveResult,
@@ -51,6 +52,7 @@ export interface IProductQueryRepository {
     paging: { page: number; pageSize: number },
   ): Promise<Paged<ProductSummary>>
   buildSearch(query: string): Promise<SearchCriteria | null>
+  lookup(ids: string[]): Promise<ProductSnapshot[]>
 }
 
 export interface IStockRepository {

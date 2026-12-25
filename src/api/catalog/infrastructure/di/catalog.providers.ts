@@ -61,6 +61,8 @@ import {
   ListProductsUseCase,
   ListRelatedProductsUseCase,
   ListVehicleModelsUseCase,
+  LOOKUP_PRODUCTS,
+  LookupProductsUseCase,
   PRESIGN_CATALOG_IMAGE,
   PRESIGN_PRODUCT_IMAGE,
   PresignCatalogImageUseCase,
@@ -221,4 +223,5 @@ export const CatalogUseCaseProviders: Provider[] = [
     VEHICLE_MODEL_REPOSITORY,
   ]),
   provideClass(REMOVE_MY_VEHICLE, RemoveMyVehicleUseCase, [GARAGE_REPOSITORY]),
+  provideClass(LOOKUP_PRODUCTS, LookupProductsUseCase, [PRODUCT_QUERY_REPOSITORY]),
 ]

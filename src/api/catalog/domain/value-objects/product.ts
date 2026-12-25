@@ -84,6 +84,16 @@ export interface ProductSummary {
   rank?: number
 }
 
+export interface ProductSnapshot {
+  id: string
+  slug: string
+  name: string
+  sku: string
+  price: number
+  stock: number
+  imageKey: string | null
+}
+
 export interface ProductCard extends ProductSummary {
   labels: ProductLabel[]
 }

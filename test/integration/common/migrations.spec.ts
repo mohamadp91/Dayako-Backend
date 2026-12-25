@@ -30,6 +30,13 @@ describe('Database: migrations on PGlite (integration)', () => {
         'catalog_stock_reservations',
         'catalog_favorites',
         'catalog_garage_vehicles',
+        'shipping_couriers',
+        'shipping_shipments',
+        'orders_carts',
+        'orders_cart_items',
+        'orders_orders',
+        'orders_order_items',
+        'orders_status_history',
       ]),
     )
     await handle.close()

@@ -31,6 +31,7 @@ import {
   normalizeSearchText,
   type Paged,
   type ProductFilter,
+  type ProductSnapshot,
   type ProductSummary,
   type ProductView,
   type SearchCriteria,
@@ -255,6 +256,25 @@ export class ProductQueryRepository implements IProductQueryRepository {
       .orderBy(desc(p.favoriteCount), desc(p.publishedAt), desc(p.id))
       .limit(limit)
     return this.withLabels(rows)
+  }
+
+  async lookup(ids: string[]): Promise<ProductSnapshot[]> {
+    if (ids.length === 0) return []
+    return this.db
+      .select({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        sku: p.sku,
+        price: p.price,
+        stock: p.stock,
+        imageKey: summaryFields.imageKey,
+      })
+      .from(p)
+      .innerJoin(cat, eq(cat.id, p.categoryId))
+      .leftJoin(parent, eq(parent.id, cat.parentId))
+      .leftJoin(br, eq(br.id, p.brandId))
+      .where(and(visible(), inArray(p.id, ids)))
   }
 
   async listFavorites(
