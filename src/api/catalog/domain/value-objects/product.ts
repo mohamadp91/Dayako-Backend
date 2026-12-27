@@ -37,8 +37,23 @@ export interface ProductProps {
   status: ProductStatus
   publishedAt: Date | null
   favoriteCount: number
+  /** Set by the sales job in the orders feature, never by hand. */
+  autoBestSeller: boolean
   createdAt: Date
   updatedAt: Date
+}
+
+export interface ProductPrice {
+  id: string
+  price: number
+  compareAtPrice: number | null
+}
+
+export interface PriceUpdate {
+  productId: string
+  expectedPrice: number
+  price: number
+  compareAtPrice: number | null
 }
 
 export interface ProductSpec {
@@ -76,12 +91,23 @@ export interface ProductSummary {
   status: ProductStatus
   publishedAt: Date | null
   favoriteCount: number
+  autoBestSeller: boolean
   categoryId: string
   brandId: string | null
   createdAt: Date
   imageKey: string | null
   manualLabels: ManualLabel[]
   rank?: number
+}
+
+export interface ProductSnapshot {
+  id: string
+  slug: string
+  name: string
+  sku: string
+  price: number
+  stock: number
+  imageKey: string | null
 }
 
 export interface ProductCard extends ProductSummary {
@@ -155,7 +181,9 @@ export interface SearchCriteria {
 }
 
 export function computeLabels(
-  product: Pick<ProductSummary, 'publishedAt' | 'favoriteCount' | 'manualLabels'>,
+  product: Pick<ProductSummary, 'publishedAt' | 'favoriteCount' | 'manualLabels'> & {
+    autoBestSeller?: boolean
+  },
   now: Date,
   popularMinFavorites: number,
 ): ProductLabel[] {
@@ -167,6 +195,8 @@ export function computeLabels(
     (popularMinFavorites > 0 && product.favoriteCount >= popularMinFavorites)
   )
     labels.push('popular')
-  if (product.manualLabels.includes('best_seller')) labels.push('best_seller')
+  if (product.manualLabels.includes('best_seller') || product.autoBestSeller) {
+    labels.push('best_seller')
+  }
   return labels
 }

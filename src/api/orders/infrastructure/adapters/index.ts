@@ -1,0 +1,5 @@
+export * from './catalog-product.adapter'
+export * from './config-orders-settings.adapter'
+export * from './promotions-coupon.adapter'
+export * from './shipping-service.adapter'
+export * from './users-address.adapter'

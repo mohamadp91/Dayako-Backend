@@ -54,6 +54,58 @@
     "vehicleYearUnsupported": "This model was not produced in that year.",
     "favoriteLimit": "You can have at most 500 favorites."
   },
+  "orders": {
+    "orderNotFound": "The order was not found.",
+    "addressNotFound": "The address was not found.",
+    "cartEmpty": "The cart is empty.",
+    "cartLimit": "The cart is full.",
+    "itemUnavailable": "A product in the cart is no longer available.",
+    "codNotAvailable": "Cash on delivery is only available in Tehran.",
+    "invalidTransition": "The order cannot move to that status from its current one.",
+    "cannotCancel": "This order can no longer be cancelled by you. Please contact support.",
+    "concurrentChange": "The order was changed at the same time. Please try again.",
+    "totalTooLarge": "The order total is too large."
+  },
+  "promotions": {
+    "couponNotFound": "This discount code does not exist.",
+    "couponInactive": "This discount code is not active.",
+    "couponNotStarted": "This discount code is not valid yet.",
+    "couponExpired": "This discount code has expired.",
+    "couponExhausted": "This discount code has reached its usage limit.",
+    "couponAlreadyUsed": "You have already used this discount code.",
+    "couponMinTotal": "The cart total is below the minimum for this discount code.",
+    "couponNoDiscount": "This discount code gives no discount on this cart.",
+    "invalidCoupon": "The discount code settings are not valid.",
+    "invalidDiscount": "The discount settings are not valid.",
+    "discountNotFound": "The discount was not found.",
+    "discountNotEditable": "Only a discount that has not started can be changed or deleted while it runs.",
+    "discountNotCancellable": "This discount has already ended or been cancelled.",
+    "discountOverlap": "Another discount already covers one of these products in this period.",
+    "productNotFound": "One of the products was not found."
+  },
+  "reviews": {
+    "reviewNotFound": "The review was not found.",
+    "productNotFound": "The product was not found.",
+    "itemNotFound": "You can only review a product from an order that was delivered to you.",
+    "alreadyReviewed": "You have already reviewed this product from this order.",
+    "invalidReview": "The review is not valid.",
+    "invalidPhoto": "A photo is missing, too large, not an image, or too many were sent.",
+    "invalidTransition": "The review cannot be changed to that state from its current one.",
+    "ownReview": "You cannot do this on your own review."
+  },
+  "shipping": {
+    "courierNotFound": "The courier was not found.",
+    "courierInactive": "The courier is not active."
+  },
+  "payments": {
+    "orderNotPayable": "This order cannot be paid now.",
+    "gatewayUnavailable": "The payment service is not available right now. Please try again.",
+    "transactionNotFound": "The payment was not found.",
+    "notRefundable": "This payment does not need a refund, or it was already refunded.",
+    "settlementNotFound": "The settlement was not found.",
+    "nothingToSettle": "There are no delivered orders to settle in this period.",
+    "settlementAlreadyPaid": "This settlement is already marked as paid."
+  },
   "session": {
     "unauthorized": "Please sign in to continue.",
     "invalidOtp": "The verification code is wrong or has expired.",

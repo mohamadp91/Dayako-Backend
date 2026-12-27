@@ -31,6 +31,7 @@ import {
   normalizeSearchText,
   type Paged,
   type ProductFilter,
+  type ProductSnapshot,
   type ProductSummary,
   type ProductView,
   type SearchCriteria,
@@ -58,6 +59,7 @@ const summaryFields = {
   status: p.status,
   publishedAt: p.publishedAt,
   favoriteCount: p.favoriteCount,
+  autoBestSeller: p.autoBestSeller,
   categoryId: p.categoryId,
   brandId: p.brandId,
   createdAt: p.createdAt,
@@ -123,7 +125,9 @@ function filterConditions(filter: ProductFilter): SQL[] {
   if (filter.discounted)
     conditions.push(and(isNotNull(p.compareAtPrice), gt(p.compareAtPrice, p.price)) as SQL)
   if (filter.label === 'newest') conditions.push(gte(p.publishedAt, filter.newestSince))
-  if (filter.label === 'best_seller') conditions.push(hasLabel('best_seller'))
+  if (filter.label === 'best_seller') {
+    conditions.push(or(hasLabel('best_seller'), eq(p.autoBestSeller, true)) as SQL)
+  }
   if (filter.label === 'popular') {
     const popular = [hasLabel('popular')]
     if (filter.popularMinFavorites > 0)
@@ -255,6 +259,25 @@ export class ProductQueryRepository implements IProductQueryRepository {
       .orderBy(desc(p.favoriteCount), desc(p.publishedAt), desc(p.id))
       .limit(limit)
     return this.withLabels(rows)
+  }
+
+  async lookup(ids: string[]): Promise<ProductSnapshot[]> {
+    if (ids.length === 0) return []
+    return this.db
+      .select({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        sku: p.sku,
+        price: p.price,
+        stock: p.stock,
+        imageKey: summaryFields.imageKey,
+      })
+      .from(p)
+      .innerJoin(cat, eq(cat.id, p.categoryId))
+      .leftJoin(parent, eq(parent.id, cat.parentId))
+      .leftJoin(br, eq(br.id, p.brandId))
+      .where(and(visible(), inArray(p.id, ids)))
   }
 
   async listFavorites(

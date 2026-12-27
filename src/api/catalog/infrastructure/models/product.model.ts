@@ -45,6 +45,7 @@ export const catalogProducts = pgTable(
     status: productStatusEnum('status').notNull().default('draft'),
     publishedAt: timestamptz('published_at'),
     favoriteCount: integer('favorite_count').notNull().default(0),
+    autoBestSeller: boolean('auto_best_seller').notNull().default(false),
     searchText: text('search_text').notNull().default(''),
     ...commonTimestamps,
   },

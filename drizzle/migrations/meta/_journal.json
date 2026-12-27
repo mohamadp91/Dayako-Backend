@@ -36,6 +36,34 @@
       "when": 1798236492841,
       "tag": "0004_catalog_search",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798238388919,
+      "tag": "0005_shipping_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798294090436,
+      "tag": "0006_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798383745160,
+      "tag": "0007_promotions",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798385366651,
+      "tag": "0008_reviews_best_sellers",
+      "breakpoints": true
     }
   ]
 }
