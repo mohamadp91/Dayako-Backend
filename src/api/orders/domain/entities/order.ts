@@ -28,6 +28,7 @@ export interface PlaceOrderInput {
   paymentMethod: PaymentMethod
   shippingFee: number
   discountTotal?: number
+  couponCode?: string | null
   note?: string | null
   paymentWindowMinutes: number
 }
@@ -68,6 +69,7 @@ export class Order {
       address: input.address,
       itemsTotal,
       discountTotal,
+      couponCode: input.couponCode ?? null,
       shippingFee: input.shippingFee,
       total,
       commissionRateBp: null,

@@ -5,8 +5,10 @@ import type {
   ManualLabel,
   Paged,
   PriceChange,
+  PriceUpdate,
   ProductFilter,
   ProductImage,
+  ProductPrice,
   ProductSnapshot,
   ProductSummary,
   ProductView,
@@ -25,6 +27,10 @@ export interface IProductRepository {
   addImage(image: ProductImage): Promise<void>
   removeImage(productId: string, imageId: string): Promise<ProductImage | null>
   bulkChangePrice(ids: string[], change: PriceChange): Promise<number | null>
+  pricesOf(ids: string[]): Promise<ProductPrice[]>
+  setPrices(changes: PriceUpdate[]): Promise<string[]>
+  /** The sales job's result: exactly these products carry the automatic label. Returns how many were newly marked. */
+  setAutoBestSellers(ids: string[]): Promise<number>
   bulkChangeLabel(ids: string[], label: ManualLabel, action: 'add' | 'remove'): Promise<number>
   reindexSearch(
     afterId: string | null,

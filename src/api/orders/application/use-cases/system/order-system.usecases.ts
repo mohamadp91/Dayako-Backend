@@ -6,12 +6,13 @@ import type {
   IMarkOrderPaymentFailed,
 } from '../../interfaces'
 import { orderCode } from '../../order-detail'
-import type { IOrdersSettings, IProductCatalog } from '../../ports'
+import type { ICouponService, IOrdersSettings, IProductCatalog } from '../../ports'
 
 export class ExpireUnpaidOrdersUseCase implements IExpireUnpaidOrders {
   constructor(
     private readonly orders: IOrderRepository,
     private readonly catalog: IProductCatalog,
+    private readonly coupons: ICouponService,
   ) {}
   async execute(now = new Date()) {
     let expired = 0
@@ -28,6 +29,7 @@ export class ExpireUnpaidOrdersUseCase implements IExpireUnpaidOrders {
           throw error
         }
         await this.catalog.release(id)
+        await this.coupons.release(id)
         expired++
         progressed++
       }

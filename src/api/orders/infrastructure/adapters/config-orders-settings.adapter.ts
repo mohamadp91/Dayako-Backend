@@ -27,6 +27,24 @@ export class ConfigOrdersSettings implements IOrdersSettings {
     const n = Number(raw)
     return Number.isInteger(n) && n >= 0 ? n : 60
   }
+  bestSellerDays(): number {
+    return this.integer('ORDERS_BEST_SELLER_DAYS', 30, 1)
+  }
+  bestSellerTop(): number {
+    return this.integer('ORDERS_BEST_SELLER_TOP', 12, 1)
+  }
+  bestSellerMinUnits(): number {
+    return this.integer('ORDERS_BEST_SELLER_MIN_UNITS', 5, 1)
+  }
+  bestSellerIntervalSeconds(): number {
+    return this.integer('ORDERS_BEST_SELLER_INTERVAL_SECONDS', 3600, 0)
+  }
+  private integer(key: string, fallback: number, min: number): number {
+    const raw = this.raw(key)
+    if (raw === undefined) return fallback
+    const value = Number(raw)
+    return Number.isInteger(value) && value >= min ? value : fallback
+  }
   private raw(key: string) {
     const value = this.config.getOptional(key)
     return value?.trim() || undefined

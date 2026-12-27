@@ -1,0 +1,20 @@
+import { createToken } from '@common/di'
+
+import type * as I from './interfaces'
+export const LIST_COUPONS = createToken<I.IListCoupons>('LIST_COUPONS')
+export const GET_COUPON = createToken<I.IGetCoupon>('GET_COUPON')
+export const CREATE_COUPON = createToken<I.ICreateCoupon>('CREATE_COUPON')
+export const UPDATE_COUPON = createToken<I.IUpdateCoupon>('UPDATE_COUPON')
+export const DELETE_COUPON = createToken<I.IDeleteCoupon>('DELETE_COUPON')
+export const LIST_REDEMPTIONS = createToken<I.IListRedemptions>('LIST_REDEMPTIONS')
+export const LIST_DISCOUNTS = createToken<I.IListDiscounts>('LIST_DISCOUNTS')
+export const GET_DISCOUNT = createToken<I.IGetDiscount>('GET_DISCOUNT')
+export const CREATE_DISCOUNT = createToken<I.ICreateDiscount>('CREATE_DISCOUNT')
+export const UPDATE_DISCOUNT = createToken<I.IUpdateDiscount>('UPDATE_DISCOUNT')
+export const CANCEL_DISCOUNT = createToken<I.ICancelDiscount>('CANCEL_DISCOUNT')
+export const DELETE_DISCOUNT = createToken<I.IDeleteDiscount>('DELETE_DISCOUNT')
+export const LIST_ACTIVE_DISCOUNTS = createToken<I.IListActiveDiscounts>('LIST_ACTIVE_DISCOUNTS')
+export const QUOTE_COUPON = createToken<I.IQuoteCoupon>('QUOTE_COUPON')
+export const REDEEM_COUPON = createToken<I.IRedeemCoupon>('REDEEM_COUPON')
+export const RELEASE_COUPON = createToken<I.IReleaseCoupon>('RELEASE_COUPON')
+export const RUN_DISCOUNT_SCHEDULE = createToken<I.IRunDiscountSchedule>('RUN_DISCOUNT_SCHEDULE')

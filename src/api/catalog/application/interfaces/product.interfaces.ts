@@ -5,10 +5,12 @@ import type {
   ManualLabel,
   Paged,
   PriceChange,
+  PriceUpdate,
   ProductCard,
   ProductDetail,
   ProductFitment,
   ProductLabel,
+  ProductPrice,
   ProductSnapshot,
   ProductSpec,
   SearchSort,
@@ -53,6 +55,25 @@ export interface IListProducts {
 
 export interface ILookupProducts {
   execute(ids: string[]): Promise<ProductSnapshot[]>
+}
+export interface IGetProductPrices {
+  execute(ids: string[]): Promise<ProductPrice[]>
+}
+export interface ISetProductPrices {
+  execute(changes: PriceUpdate[]): Promise<string[]>
+}
+export interface ProductRef {
+  id: string
+  slug: string
+  name: string
+}
+/** For the orders feature. */
+export interface ISetAutoBestSellers {
+  execute(productIds: string[]): Promise<void>
+}
+/** For the reviews feature. */
+export interface IFindPublicProduct {
+  execute(slug: string): Promise<ProductRef | null>
 }
 export interface IGetProduct {
   execute(slug: string): Promise<ProductDetail>

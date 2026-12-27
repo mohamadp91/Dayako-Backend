@@ -7,7 +7,12 @@ import type {
   IShipOrder,
 } from '../../interfaces'
 import { loadDetail, toSummaryViews } from '../../order-detail'
-import type { IOrdersSettings, IProductCatalog, IShippingService } from '../../ports'
+import type {
+  ICouponService,
+  IOrdersSettings,
+  IProductCatalog,
+  IShippingService,
+} from '../../ports'
 
 export class ListAdminOrdersUseCase implements IListAdminOrders {
   constructor(
@@ -75,6 +80,7 @@ export class CancelOrderUseCase implements ICancelOrder {
     private readonly catalog: IProductCatalog,
     private readonly shipping: IShippingService,
     private readonly settings: IOrdersSettings,
+    private readonly coupons: ICouponService,
   ) {}
   async execute(id: string, actorId: string, reason: string) {
     const order = await this.orders.findById(id)
@@ -82,6 +88,7 @@ export class CancelOrderUseCase implements ICancelOrder {
     order.cancel(new Date(), { reason, actorId, byCustomer: false })
     await this.orders.save(order)
     await this.catalog.release(id)
+    await this.coupons.release(id)
     return loadDetail((await this.orders.findById(id)) ?? order, this.shipping, this.settings)
   }
 }

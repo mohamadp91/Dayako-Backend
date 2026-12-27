@@ -1,18 +1,39 @@
 import { Inject, Injectable } from '@nestjs/common'
-import { and, asc, count, desc, eq, ilike, inArray, lte, or, type SQL, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gte,
+  ilike,
+  inArray,
+  isNotNull,
+  lt,
+  lte,
+  ne,
+  notInArray,
+  or,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
 
 import type { Database } from '@common/db'
 import { isUniqueViolation } from '@common/db/errors'
 import { DATABASE } from '@common/di'
 
 import {
+  type CommissionOrder,
+  type CommissionQuery,
   type CreateOrderResult,
+  type DeliveredItem,
   type IOrderRepository,
   Order,
   OrderConflictError,
   type OrderFilter,
   type OrderSummary,
   type Paged,
+  type TopSeller,
 } from '../../domain'
 import * as schema from '../models'
 
@@ -40,6 +61,15 @@ const summaryFields = {
   >`(select i.image_key from orders_order_items i where i.order_id = ${OUTER_ID} order by i.position asc limit 1)`.as(
     'image_key',
   ),
+}
+const deliveredFields = {
+  orderItemId: oi.id,
+  orderId: o.id,
+  orderNumber: o.number,
+  productId: oi.productId,
+  name: oi.name,
+  imageKey: oi.imageKey,
+  deliveredAt: o.deliveredAt,
 }
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, '\\$&')
 @Injectable()
@@ -131,6 +161,70 @@ export class OrderRepository implements IOrderRepository {
         .orderBy(asc(o.expiresAt), asc(o.id))
         .limit(limit)
     ).map((row) => row.id)
+  }
+  async listForCommission(query: CommissionQuery): Promise<CommissionOrder[]> {
+    const column = query.field === 'paid' ? o.paidAt : o.deliveredAt
+    const rows = await this.db
+      .select({
+        orderId: o.id,
+        number: o.number,
+        paymentMethod: o.paymentMethod,
+        status: o.status,
+        itemsTotal: o.itemsTotal,
+        discountTotal: o.discountTotal,
+        shippingFee: o.shippingFee,
+        commissionAmount: o.commissionAmount,
+        paidAt: o.paidAt,
+        deliveredAt: o.deliveredAt,
+      })
+      .from(o)
+      .where(
+        and(
+          eq(o.paymentStatus, 'paid'),
+          query.field === 'paid' ? ne(o.status, 'cancelled') : eq(o.status, 'delivered'),
+          isNotNull(o.commissionAmount),
+          gte(column, query.from),
+          lt(column, query.to),
+        ),
+      )
+      .orderBy(asc(column), asc(o.id))
+    return rows.map((row) => ({ ...row, commissionAmount: row.commissionAmount ?? 0 }))
+  }
+  async findDeliveredItem(userId: string, orderItemId: string): Promise<DeliveredItem | null> {
+    const [row] = await this.db
+      .select(deliveredFields)
+      .from(oi)
+      .innerJoin(o, eq(o.id, oi.orderId))
+      .where(and(eq(oi.id, orderItemId), eq(o.userId, userId), eq(o.status, 'delivered')))
+      .limit(1)
+    return row?.deliveredAt ? { ...row, deliveredAt: row.deliveredAt } : null
+  }
+
+  async listDeliveredItems(userId: string, limit: number): Promise<DeliveredItem[]> {
+    const rows = await this.db
+      .select(deliveredFields)
+      .from(oi)
+      .innerJoin(o, eq(o.id, oi.orderId))
+      .where(and(eq(o.userId, userId), eq(o.status, 'delivered')))
+      .orderBy(desc(o.deliveredAt), asc(oi.position))
+      .limit(limit)
+    return rows.flatMap((row) =>
+      row.deliveredAt ? [{ ...row, deliveredAt: row.deliveredAt }] : [],
+    )
+  }
+
+  async topSellers(query: { since: Date; limit: number; minUnits: number }): Promise<TopSeller[]> {
+    return this.db
+      .select({ productId: oi.productId, units: sql<number>`sum(${oi.quantity})::int` })
+      .from(oi)
+      .innerJoin(o, eq(o.id, oi.orderId))
+      .where(
+        and(notInArray(o.status, ['cancelled', 'pending_payment']), gte(o.createdAt, query.since)),
+      )
+      .groupBy(oi.productId)
+      .having(sql`sum(${oi.quantity}) >= ${query.minUnits}`)
+      .orderBy(desc(sql`sum(${oi.quantity})`), asc(oi.productId))
+      .limit(query.limit)
   }
   private async page(
     where: SQL | undefined,

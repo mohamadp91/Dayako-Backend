@@ -2,10 +2,14 @@ import type { Order } from '../entities'
 import type {
   CartLimits,
   CartLine,
+  CommissionOrder,
+  CommissionQuery,
   CreateOrderResult,
+  DeliveredItem,
   OrderFilter,
   OrderSummary,
   Paged,
+  TopSeller,
 } from '../value-objects'
 
 export interface ICartRepository {
@@ -33,5 +37,11 @@ export interface IOrderRepository {
     filter: OrderFilter,
     paging: { page: number; pageSize: number },
   ): Promise<Paged<OrderSummary>>
+  listForCommission(query: CommissionQuery): Promise<CommissionOrder[]>
   findExpiredIds(now: Date, limit: number): Promise<string[]>
+  findDeliveredItem(userId: string, orderItemId: string): Promise<DeliveredItem | null>
+  /** Newest delivery first. */
+  listDeliveredItems(userId: string, limit: number): Promise<DeliveredItem[]>
+  /** Products sold since `since` in orders that were not cancelled and not waiting for payment. */
+  topSellers(query: { since: Date; limit: number; minUnits: number }): Promise<TopSeller[]>
 }

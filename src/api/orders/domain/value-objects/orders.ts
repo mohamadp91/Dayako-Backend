@@ -59,6 +59,7 @@ export interface OrderProps {
   address: AddressSnapshot
   itemsTotal: number
   discountTotal: number
+  couponCode: string | null
   shippingFee: number
   total: number
   commissionRateBp: number | null
@@ -91,6 +92,37 @@ export interface OrderFilter {
   paymentStatus?: PaymentStatus
   paymentMethod?: PaymentMethod
   q?: string
+}
+export interface CommissionOrder {
+  orderId: string
+  number: number
+  paymentMethod: PaymentMethod
+  status: OrderStatus
+  itemsTotal: number
+  discountTotal: number
+  shippingFee: number
+  commissionAmount: number
+  paidAt: Date | null
+  deliveredAt: Date | null
+}
+export interface CommissionQuery {
+  field: 'paid' | 'delivered'
+  from: Date
+  to: Date
+}
+/** A line of a delivered order: the only thing a customer may review. */
+export interface DeliveredItem {
+  orderItemId: string
+  orderId: string
+  orderNumber: number
+  productId: string
+  name: string
+  imageKey: string | null
+  deliveredAt: Date
+}
+export interface TopSeller {
+  productId: string
+  units: number
 }
 export interface Paged<T> {
   items: T[]

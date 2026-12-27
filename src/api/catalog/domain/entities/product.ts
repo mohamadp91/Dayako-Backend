@@ -75,6 +75,7 @@ export class Product {
         status: 'draft',
         publishedAt: null,
         favoriteCount: 0,
+        autoBestSeller: false,
         createdAt: now,
         updatedAt: now,
       },

@@ -59,6 +59,7 @@ const summaryFields = {
   status: p.status,
   publishedAt: p.publishedAt,
   favoriteCount: p.favoriteCount,
+  autoBestSeller: p.autoBestSeller,
   categoryId: p.categoryId,
   brandId: p.brandId,
   createdAt: p.createdAt,
@@ -124,7 +125,9 @@ function filterConditions(filter: ProductFilter): SQL[] {
   if (filter.discounted)
     conditions.push(and(isNotNull(p.compareAtPrice), gt(p.compareAtPrice, p.price)) as SQL)
   if (filter.label === 'newest') conditions.push(gte(p.publishedAt, filter.newestSince))
-  if (filter.label === 'best_seller') conditions.push(hasLabel('best_seller'))
+  if (filter.label === 'best_seller') {
+    conditions.push(or(hasLabel('best_seller'), eq(p.autoBestSeller, true)) as SQL)
+  }
   if (filter.label === 'popular') {
     const popular = [hasLabel('popular')]
     if (filter.popularMinFavorites > 0)

@@ -14,8 +14,10 @@ import {
   type IAddCartItem,
   type IClearCart,
   type IGetCart,
+  type IPreviewCoupon,
   type IRemoveCartItem,
   type ISetCartItem,
+  PREVIEW_COUPON,
   REMOVE_CART_ITEM,
   SET_CART_ITEM,
 } from '../../application'
@@ -23,6 +25,8 @@ import {
   type AddCartItemBody,
   AddCartItemSchema,
   IdParamSchema,
+  type PreviewCouponBody,
+  PreviewCouponSchema,
   type SetCartItemBody,
   SetCartItemSchema,
 } from '../dto'
@@ -31,6 +35,7 @@ import { OrdersPresenter } from '../presenters'
 const idPipe = new ZodValidationPipe(IdParamSchema)
 const addPipe = new ZodValidationPipe(AddCartItemSchema)
 const setPipe = new ZodValidationPipe(SetCartItemSchema)
+const previewPipe = new ZodValidationPipe(PreviewCouponSchema)
 @Controller('cart')
 export default class CartController {
   constructor(
@@ -39,9 +44,17 @@ export default class CartController {
     @Inject(SET_CART_ITEM) private readonly setItem: ISetCartItem,
     @Inject(REMOVE_CART_ITEM) private readonly removeItem: IRemoveCartItem,
     @Inject(CLEAR_CART) private readonly clearCart: IClearCart,
+    @Inject(PREVIEW_COUPON) private readonly previewCoupon: IPreviewCoupon,
     @Inject(FILE_STORAGE) private readonly storage: IFileStorage,
   ) {}
   private readonly imageUrl = (key: string) => this.storage.publicUrl(key)
+  @Post('coupon/preview') @Authenticated() async previewController(
+    @Body(previewPipe) body: PreviewCouponBody,
+    @ReqUser() actor: AuthUser,
+  ) {
+    const preview = await this.previewCoupon.execute(actor.id, body.code)
+    return ok('ORDERS_COUPON_PREVIEW_SUCCESS', 'common.orders.couponPreviewSuccess', preview)
+  }
   @Get() @Authenticated() async getController(@ReqUser() actor: AuthUser) {
     return ok(
       'ORDERS_CART_SUCCESS',

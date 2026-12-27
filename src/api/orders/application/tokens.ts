@@ -22,3 +22,8 @@ export const MARK_ORDER_PAID = createToken<I.IMarkOrderPaid>('MARK_ORDER_PAID')
 export const MARK_ORDER_PAYMENT_FAILED = createToken<I.IMarkOrderPaymentFailed>(
   'MARK_ORDER_PAYMENT_FAILED',
 )
+export const LIST_COMMISSION_ORDERS = createToken<I.IListCommissionOrders>('LIST_COMMISSION_ORDERS')
+export const PREVIEW_COUPON = createToken<I.IPreviewCoupon>('PREVIEW_COUPON')
+export const FIND_DELIVERED_ITEM = createToken<I.IFindDeliveredItem>('FIND_DELIVERED_ITEM')
+export const LIST_DELIVERED_ITEMS = createToken<I.IListDeliveredItems>('LIST_DELIVERED_ITEMS')
+export const REFRESH_BEST_SELLERS = createToken<I.IRefreshBestSellers>('REFRESH_BEST_SELLERS')

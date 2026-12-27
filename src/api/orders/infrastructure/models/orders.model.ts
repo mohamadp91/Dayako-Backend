@@ -60,6 +60,7 @@ export const ordersOrders = pgTable(
     address: jsonb('address').$type<AddressSnapshot>().notNull(),
     itemsTotal: integer('items_total').notNull(),
     discountTotal: integer('discount_total').notNull().default(0),
+    couponCode: varchar('coupon_code', { length: 40 }),
     shippingFee: integer('shipping_fee').notNull().default(0),
     total: integer('total').notNull(),
     commissionRateBp: integer('commission_rate_bp'),

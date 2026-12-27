@@ -55,6 +55,7 @@ export class OrdersPresenter {
       paymentStatus: o.paymentStatus,
       address: o.address,
       items: detail.items.map((item) => ({
+        id: item.id,
         productId: item.productId,
         name: item.name,
         sku: item.sku,
@@ -65,6 +66,7 @@ export class OrdersPresenter {
       })),
       itemsTotal: o.itemsTotal,
       discountTotal: o.discountTotal,
+      couponCode: o.couponCode,
       shippingFee: o.shippingFee,
       total: o.total,
       note: o.note,
@@ -86,12 +88,20 @@ export class OrdersPresenter {
       createdAt: o.createdAt.toISOString(),
     }
   }
-  static adminDetail(detail: OrderDetail, imageUrl: ImageUrl) {
+  static adminDetail(
+    detail: OrderDetail,
+    imageUrl: ImageUrl,
+    options: { showCommission: boolean },
+  ) {
     return {
       ...OrdersPresenter.detail(detail, imageUrl),
       userId: detail.order.userId,
-      commissionRateBp: detail.order.commissionRateBp,
-      commissionAmount: detail.order.commissionAmount,
+      ...(options.showCommission
+        ? {
+            commissionRateBp: detail.order.commissionRateBp,
+            commissionAmount: detail.order.commissionAmount,
+          }
+        : {}),
       history: detail.history.map((entry) => ({
         status: entry.status,
         note: entry.note,

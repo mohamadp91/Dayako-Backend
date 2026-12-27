@@ -4,9 +4,11 @@ import {
   type ILookupProducts,
   type IReleaseStock,
   type IReserveStock,
+  type ISetAutoBestSellers,
   LOOKUP_PRODUCTS,
   RELEASE_STOCK,
   RESERVE_STOCK,
+  SET_AUTO_BEST_SELLERS,
 } from '@api/catalog/application'
 
 import type { IProductCatalog } from '../../application'
@@ -18,6 +20,7 @@ export class CatalogProductAdapter implements IProductCatalog {
     @Inject(LOOKUP_PRODUCTS) private readonly lookupProducts: ILookupProducts,
     @Inject(RESERVE_STOCK) private readonly reserveStock: IReserveStock,
     @Inject(RELEASE_STOCK) private readonly releaseStock: IReleaseStock,
+    @Inject(SET_AUTO_BEST_SELLERS) private readonly setBestSellers: ISetAutoBestSellers,
   ) {}
   lookup(ids: string[]): Promise<OrderProduct[]> {
     return this.lookupProducts.execute(ids)
@@ -27,5 +30,8 @@ export class CatalogProductAdapter implements IProductCatalog {
   }
   release(orderId: string) {
     return this.releaseStock.execute(orderId)
+  }
+  setAutoBestSellers(productIds: string[]): Promise<void> {
+    return this.setBestSellers.execute(productIds)
   }
 }

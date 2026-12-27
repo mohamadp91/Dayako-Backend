@@ -62,6 +62,7 @@ export default class OrdersController {
       addressId: body.addressId,
       paymentMethod: body.paymentMethod,
       note: body.note,
+      couponCode: body.couponCode ?? null,
     })
     return ok(
       'ORDERS_ORDER_PLACE_SUCCESS',

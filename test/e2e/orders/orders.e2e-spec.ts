@@ -170,4 +170,36 @@ describe('Orders and shipping (e2e)', () => {
       'ORDERS_ORDER_DELIVER_SUCCESS',
     )
   })
+
+  describe('who may see what', () => {
+    it('shows the commission to admins only', async () => {
+      const item = await product()
+      const { session, addressId } = await customer()
+      await session.api.post('/cart/items', { productId: item.id, quantity: 2 })
+      const order = (
+        await place(session, `key-${uid()}`, { addressId, paymentMethod: 'online' })
+      ).json().data
+      await markPaid.execute(order.id)
+      const support = await createUserSession(ctx, 'support')
+      const hasCommission = (data: object) =>
+        'commissionAmount' in data || 'commissionRateBp' in data
+
+      expect(hasCommission((await admin.api.get(`/admin/orders/${order.id}`)).json().data)).toBe(
+        true,
+      )
+      expect(hasCommission((await support.api.get(`/admin/orders/${order.id}`)).json().data)).toBe(
+        false,
+      )
+      expect(
+        hasCommission((await warehouse.api.get(`/admin/orders/${order.id}`)).json().data),
+      ).toBe(false)
+      expect(hasCommission((await session.api.get(`/orders/${order.id}`)).json().data)).toBe(false)
+      expect(JSON.stringify((await support.api.get('/admin/orders')).json().data)).not.toContain(
+        'ommission',
+      )
+      expect(JSON.stringify((await session.api.get('/orders')).json().data)).not.toContain(
+        'ommission',
+      )
+    })
+  })
 })

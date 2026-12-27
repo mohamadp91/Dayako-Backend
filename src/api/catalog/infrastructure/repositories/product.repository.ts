@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common'
-import { and, asc, count, eq, gt, inArray, lt, or, sql } from 'drizzle-orm'
+import { and, asc, count, eq, gt, inArray, lt, notInArray, or, sql } from 'drizzle-orm'
 
 import type { Database } from '@common/db'
 import { DATABASE } from '@common/di'
@@ -10,8 +10,10 @@ import {
   MAX_PRICE,
   type ManualLabel,
   type PriceChange,
+  type PriceUpdate,
   Product,
   type ProductImage,
+  type ProductPrice,
 } from '../../domain'
 import * as schema from '../models'
 
@@ -155,6 +157,50 @@ export class ProductRepository implements IProductRepository {
           updatedAt: new Date(),
         })
         .where(inArray(p.id, ids))
+        .returning({ id: p.id })
+      return rows.length
+    })
+  }
+
+  async pricesOf(ids: string[]): Promise<ProductPrice[]> {
+    if (ids.length === 0) return []
+    return this.db
+      .select({ id: p.id, price: p.price, compareAtPrice: p.compareAtPrice })
+      .from(p)
+      .where(inArray(p.id, ids))
+  }
+
+  async setPrices(changes: PriceUpdate[]): Promise<string[]> {
+    if (changes.length === 0) return []
+    return this.db.transaction(async (tx) => {
+      const changed: string[] = []
+      for (const change of changes) {
+        const rows = await tx
+          .update(p)
+          .set({
+            price: change.price,
+            compareAtPrice: change.compareAtPrice,
+            updatedAt: new Date(),
+          })
+          .where(and(eq(p.id, change.productId), eq(p.price, change.expectedPrice)))
+          .returning({ id: p.id })
+        if (rows.length > 0) changed.push(change.productId)
+      }
+      return changed
+    })
+  }
+
+  async setAutoBestSellers(ids: string[]): Promise<number> {
+    return this.db.transaction(async (tx) => {
+      await tx
+        .update(p)
+        .set({ autoBestSeller: false })
+        .where(and(eq(p.autoBestSeller, true), ids.length > 0 ? notInArray(p.id, ids) : undefined))
+      if (ids.length === 0) return 0
+      const rows = await tx
+        .update(p)
+        .set({ autoBestSeller: true })
+        .where(and(inArray(p.id, ids), eq(p.autoBestSeller, false)))
         .returning({ id: p.id })
       return rows.length
     })

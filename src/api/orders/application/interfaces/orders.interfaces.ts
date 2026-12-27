@@ -1,4 +1,7 @@
 import type {
+  CommissionOrder,
+  CommissionQuery,
+  DeliveredItem,
   OrderFilter,
   OrderPaymentInfo,
   Paged,
@@ -28,6 +31,7 @@ export interface PlaceOrderCommand {
   addressId: string
   paymentMethod: PaymentMethod
   note?: string | null
+  couponCode?: string | null
 }
 export interface IPlaceOrder {
   execute(
@@ -80,4 +84,30 @@ export interface IMarkOrderPaid {
 }
 export interface IMarkOrderPaymentFailed {
   execute(orderId: string): Promise<void>
+}
+export interface CouponPreview {
+  code: string
+  discount: number
+  itemsTotal: number
+  itemsTotalAfterDiscount: number
+}
+export interface IPreviewCoupon {
+  execute(userId: string, code: string): Promise<CouponPreview>
+}
+export interface DeliveredItemView extends DeliveredItem {
+  /** The number shown to people, for example DK-24081. */
+  code: string
+}
+/** For the reviews feature. */
+export interface IFindDeliveredItem {
+  execute(userId: string, orderItemId: string): Promise<DeliveredItemView | null>
+}
+export interface IListDeliveredItems {
+  execute(userId: string, limit: number): Promise<DeliveredItemView[]>
+}
+export interface IRefreshBestSellers {
+  execute(now?: Date): Promise<{ products: number }>
+}
+export interface IListCommissionOrders {
+  execute(query: CommissionQuery): Promise<CommissionOrder[]>
 }

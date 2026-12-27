@@ -28,15 +28,24 @@ export const AddCartItemSchema = z
 export type AddCartItemBody = z.output<typeof AddCartItemSchema>
 export const SetCartItemSchema = z.object({ quantity }).strict()
 export type SetCartItemBody = z.output<typeof SetCartItemSchema>
+const couponCode = z
+  .string({ error: 'errors.validation.invalidType' })
+  .trim()
+  .min(1, 'errors.validation.requiredField')
+  .max(40, 'errors.validation.tooBig')
+
 export const PlaceOrderSchema = z
   .object({
     addressId: uuidSchema,
     paymentMethod: z.enum(PAYMENT_METHODS, { error: 'errors.validation.invalidFieldValue' }),
     note: requiredText(300).nullable(),
+    couponCode: couponCode.nullable(),
   })
-  .partial({ note: true })
+  .partial({ note: true, couponCode: true })
   .strict()
 export type PlaceOrderBody = z.output<typeof PlaceOrderSchema>
+export const PreviewCouponSchema = z.object({ code: couponCode }).strict()
+export type PreviewCouponBody = z.output<typeof PreviewCouponSchema>
 export const ListMyOrdersQuerySchema = z.object({ page, pageSize: pageSizeSchema }).strict()
 export type ListMyOrdersQuery = z.output<typeof ListMyOrdersQuerySchema>
 export const ListAdminOrdersQuerySchema = z

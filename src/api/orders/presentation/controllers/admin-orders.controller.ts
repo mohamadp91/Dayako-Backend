@@ -8,6 +8,8 @@ import { ADMIN_THROTTLE, type AuthUser } from '@common/security'
 import type { IFileStorage } from '@common/storage'
 import { ZodValidationPipe } from '@common/validations'
 
+const seesCommission = (actor: AuthUser): boolean => actor.role === 'admin'
+
 import {
   CANCEL_ORDER,
   DELIVER_ORDER,
@@ -59,11 +61,16 @@ export default class AdminOrdersController {
       pageSize: result.pageSize,
     })
   }
-  @Get(':id') @Staff('support', 'warehouse') async getController(@Param('id', idPipe) id: string) {
+  @Get(':id') @Staff('support', 'warehouse') async getController(
+    @Param('id', idPipe) id: string,
+    @ReqUser() actor: AuthUser,
+  ) {
     return ok(
       'ORDERS_ADMIN_ORDER_SUCCESS',
       'common.orders.orderSuccess',
-      OrdersPresenter.adminDetail(await this.getOrder.execute(id), this.imageUrl),
+      OrdersPresenter.adminDetail(await this.getOrder.execute(id), this.imageUrl, {
+        showCommission: seesCommission(actor),
+      }),
     )
   }
   @Post(':id/ship') @Staff('warehouse', 'support') async shipController(
@@ -74,7 +81,9 @@ export default class AdminOrdersController {
     return ok(
       'ORDERS_ORDER_SHIP_SUCCESS',
       'common.orders.orderShipSuccess',
-      OrdersPresenter.adminDetail(await this.shipOrder.execute(id, actor.id, body), this.imageUrl),
+      OrdersPresenter.adminDetail(await this.shipOrder.execute(id, actor.id, body), this.imageUrl, {
+        showCommission: seesCommission(actor),
+      }),
     )
   }
   @Post(':id/deliver') @Staff('warehouse', 'support') async deliverController(
@@ -84,7 +93,9 @@ export default class AdminOrdersController {
     return ok(
       'ORDERS_ORDER_DELIVER_SUCCESS',
       'common.orders.orderDeliverSuccess',
-      OrdersPresenter.adminDetail(await this.deliverOrder.execute(id, actor.id), this.imageUrl),
+      OrdersPresenter.adminDetail(await this.deliverOrder.execute(id, actor.id), this.imageUrl, {
+        showCommission: seesCommission(actor),
+      }),
     )
   }
   @Post(':id/cancel') @Staff('support') async cancelController(
@@ -98,6 +109,7 @@ export default class AdminOrdersController {
       OrdersPresenter.adminDetail(
         await this.cancelOrder.execute(id, actor.id, body.reason),
         this.imageUrl,
+        { showCommission: seesCommission(actor) },
       ),
     )
   }
