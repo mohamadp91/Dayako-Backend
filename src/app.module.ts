@@ -12,12 +12,12 @@ import { ReviewsModule } from '@api/reviews/reviews.module'
 import { SessionModule } from '@api/session/session.module'
 import { SettingsModule } from '@api/settings/settings.module'
 import { ShippingModule } from '@api/shipping/shipping.module'
-import { StorageModule } from '@common/storage'
 import { UsersModule } from '@api/users/users.module'
 import { CustomConfigModule } from '@common/configuration'
 import { AppI18nModule } from '@common/i18n'
 import { AppLoggerModule } from '@common/logger'
 import { CustomThrottlerModule } from '@common/security'
+import { StorageModule } from '@common/storage'
 
 @Module({
   imports: [

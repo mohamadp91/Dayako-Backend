@@ -3,9 +3,9 @@ import { Module } from '@nestjs/common'
 import { CatalogModule } from '@api/catalog/catalog.module'
 import { OrdersModule } from '@api/orders/orders.module'
 import { SettingsModule } from '@api/settings/settings.module'
-import { StorageModule } from '@common/storage'
 import { UsersModule } from '@api/users/users.module'
 import { DatabaseModule } from '@common/db'
+import { StorageModule } from '@common/storage'
 
 import { GET_REVIEW_STATS } from './application'
 import {
@@ -29,7 +29,14 @@ import {
 } from './presentation'
 
 @Module({
-  imports: [DatabaseModule, OrdersModule, CatalogModule, StorageModule, UsersModule, SettingsModule],
+  imports: [
+    DatabaseModule,
+    OrdersModule,
+    CatalogModule,
+    StorageModule,
+    UsersModule,
+    SettingsModule,
+  ],
   controllers: [
     ProductReviewsController,
     MyReviewsController,
