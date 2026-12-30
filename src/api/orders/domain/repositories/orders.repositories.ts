@@ -6,7 +6,9 @@ import type {
   CommissionQuery,
   CreateOrderResult,
   DeliveredItem,
+  ExportOrderRow,
   OrderFilter,
+  OrderStatus,
   OrderSummary,
   Paged,
   TopSeller,
@@ -43,5 +45,14 @@ export interface IOrderRepository {
   /** Newest delivery first. */
   listDeliveredItems(userId: string, limit: number): Promise<DeliveredItem[]>
   /** Products sold since `since` in orders that were not cancelled and not waiting for payment. */
-  topSellers(query: { since: Date; limit: number; minUnits: number }): Promise<TopSeller[]>
+  topSellers(query: {
+    since: Date
+    until?: Date
+    limit: number
+    minUnits: number
+  }): Promise<TopSeller[]>
+  /** How many orders are in each state: those made in `range`, or all of them. */
+  countByStatus(range?: { from: Date; to: Date }): Promise<Record<OrderStatus, number>>
+  /** Oldest first. Asking for one more than needed tells the caller there was too much. */
+  listForExport(range: { from: Date; to: Date }, limit: number): Promise<ExportOrderRow[]>
 }

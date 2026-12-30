@@ -3,9 +3,7 @@ import { Throttle } from '@nestjs/throttler'
 
 import { ok } from '@common/api'
 import { Public } from '@common/decorator'
-import { FILE_STORAGE } from '@common/di'
 import { PUBLIC_READ_THROTTLE } from '@common/security'
-import type { IFileStorage } from '@common/storage'
 import { ZodValidationPipe } from '@common/validations'
 
 import { type IListProductReviews, LIST_PRODUCT_REVIEWS } from '../../application'
@@ -18,11 +16,7 @@ const queryPipe = new ZodValidationPipe(ProductReviewsQuerySchema)
 @Controller('products')
 @Throttle(PUBLIC_READ_THROTTLE)
 export default class ProductReviewsController {
-  constructor(
-    @Inject(LIST_PRODUCT_REVIEWS) private readonly listReviews: IListProductReviews,
-    @Inject(FILE_STORAGE) private readonly storage: IFileStorage,
-  ) {}
-  private readonly imageUrl = (key: string) => this.storage.publicUrl(key)
+  constructor(@Inject(LIST_PRODUCT_REVIEWS) private readonly listReviews: IListProductReviews) {}
   @Get(':slug/reviews')
   @Public()
   async listController(
@@ -33,7 +27,7 @@ export default class ProductReviewsController {
     const result = await this.listReviews.execute(slug, filter, { page, pageSize })
     return ok('REVIEWS_PRODUCT_LIST_SUCCESS', 'common.reviews.productListSuccess', {
       summary: ReviewsPresenter.summary(result.summary),
-      items: result.page.items.map((item) => ReviewsPresenter.publicReview(item, this.imageUrl)),
+      items: result.page.items.map((item) => ReviewsPresenter.publicReview(item)),
       total: result.page.total,
       page: result.page.page,
       pageSize: result.page.pageSize,

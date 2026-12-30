@@ -1,6 +1,6 @@
 import type { Provider } from '@nestjs/common'
 
-import { FILE_STORAGE, provideClass } from '@common/di'
+import { provideClass } from '@common/di'
 
 import {
   ADD_HELPFUL_VOTE,
@@ -14,7 +14,9 @@ import {
   DISMISS_REPORTS,
   DismissReportsUseCase,
   GET_ADMIN_REVIEW,
+  GET_REVIEW_STATS,
   GetAdminReviewUseCase,
+  GetReviewStatsUseCase,
   LIST_ADMIN_REVIEWS,
   LIST_MY_REVIEWS,
   LIST_PRODUCT_REVIEWS,
@@ -23,8 +25,6 @@ import {
   ListMyReviewsUseCase,
   ListProductReviewsUseCase,
   ListReviewableItemsUseCase,
-  PRESIGN_REVIEW_PHOTO,
-  PresignReviewPhotoUseCase,
   REJECT_REVIEW,
   REMOVE_HELPFUL_VOTE,
   REMOVE_REPLY,
@@ -61,17 +61,11 @@ export const ReviewsUseCaseProviders: Provider[] = [
     REVIEW_REPOSITORY,
     DELIVERED_ITEMS,
     USER_NAMES_PORT,
-    FILE_STORAGE,
     REVIEWS_SETTINGS,
   ]),
   provideClass(LIST_MY_REVIEWS, ListMyReviewsUseCase, [REVIEW_REPOSITORY, PRODUCT_DIRECTORY]),
-  provideClass(UPDATE_MY_REVIEW, UpdateMyReviewUseCase, [
-    REVIEW_REPOSITORY,
-    FILE_STORAGE,
-    REVIEWS_SETTINGS,
-  ]),
-  provideClass(DELETE_MY_REVIEW, DeleteMyReviewUseCase, [REVIEW_REPOSITORY, FILE_STORAGE]),
-  provideClass(PRESIGN_REVIEW_PHOTO, PresignReviewPhotoUseCase, [FILE_STORAGE, REVIEWS_SETTINGS]),
+  provideClass(UPDATE_MY_REVIEW, UpdateMyReviewUseCase, [REVIEW_REPOSITORY, REVIEWS_SETTINGS]),
+  provideClass(DELETE_MY_REVIEW, DeleteMyReviewUseCase, [REVIEW_REPOSITORY]),
   provideClass(ADD_HELPFUL_VOTE, AddHelpfulVoteUseCase, [REVIEW_REPOSITORY]),
   provideClass(REMOVE_HELPFUL_VOTE, RemoveHelpfulVoteUseCase, [REVIEW_REPOSITORY]),
   provideClass(REPORT_REVIEW, ReportReviewUseCase, [REVIEW_REPOSITORY]),
@@ -82,5 +76,6 @@ export const ReviewsUseCaseProviders: Provider[] = [
   provideClass(DISMISS_REPORTS, DismissReportsUseCase, [REVIEW_REPOSITORY]),
   provideClass(REPLY_TO_REVIEW, ReplyToReviewUseCase, [REVIEW_REPOSITORY]),
   provideClass(REMOVE_REPLY, RemoveReplyUseCase, [REVIEW_REPOSITORY]),
-  provideClass(DELETE_REVIEW, DeleteReviewUseCase, [REVIEW_REPOSITORY, FILE_STORAGE]),
+  provideClass(DELETE_REVIEW, DeleteReviewUseCase, [REVIEW_REPOSITORY]),
+  provideClass(GET_REVIEW_STATS, GetReviewStatsUseCase, [REVIEW_REPOSITORY]),
 ]

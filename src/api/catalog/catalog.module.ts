@@ -1,10 +1,14 @@
 import { Module } from '@nestjs/common'
 
+import { SettingsModule } from '@api/settings/settings.module'
 import { DatabaseModule } from '@common/db'
 import { StorageModule } from '@common/storage'
 
 import {
+  CREATE_PRODUCT,
+  EXPORT_PRODUCT_ROWS,
   FIND_PUBLIC_PRODUCT,
+  GET_CATALOG_STATS,
   GET_PRODUCT_PRICES,
   LOOKUP_PRODUCTS,
   RELEASE_STOCK,
@@ -28,6 +32,7 @@ import {
   PRODUCT_REPOSITORY,
   ProductQueryRepository,
   ProductRepository,
+  SettingsCatalogSettings,
   STOCK_REPOSITORY,
   StockRepository,
   VEHICLE_MODEL_REPOSITORY,
@@ -43,7 +48,7 @@ import {
 } from './presentation'
 
 @Module({
-  imports: [DatabaseModule, StorageModule],
+  imports: [DatabaseModule, StorageModule, SettingsModule],
   controllers: [
     CatalogController,
     AdminCatalogController,
@@ -61,7 +66,8 @@ import {
     { provide: STOCK_REPOSITORY, useClass: StockRepository },
     { provide: FAVORITE_REPOSITORY, useClass: FavoriteRepository },
     { provide: GARAGE_REPOSITORY, useClass: GarageRepository },
-    { provide: CATALOG_SETTINGS, useClass: ConfigCatalogSettings },
+    ConfigCatalogSettings,
+    { provide: CATALOG_SETTINGS, useClass: SettingsCatalogSettings },
     ...CatalogUseCaseProviders,
   ],
   exports: [
@@ -72,6 +78,9 @@ import {
     SET_PRODUCT_PRICES,
     SET_AUTO_BEST_SELLERS,
     FIND_PUBLIC_PRODUCT,
+    CREATE_PRODUCT,
+    GET_CATALOG_STATS,
+    EXPORT_PRODUCT_ROWS,
   ],
 })
 export class CatalogModule {}

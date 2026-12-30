@@ -1,7 +1,9 @@
 import type { Product } from '../entities'
 import type {
   AdminProductFilter,
+  CatalogStats,
   CursorKey,
+  ExportProductRow,
   ManualLabel,
   Paged,
   PriceChange,
@@ -59,6 +61,8 @@ export interface IProductQueryRepository {
   ): Promise<Paged<ProductSummary>>
   buildSearch(query: string): Promise<SearchCriteria | null>
   lookup(ids: string[]): Promise<ProductSnapshot[]>
+  stats(lowStockAt: number): Promise<CatalogStats>
+  listForExport(limit: number): Promise<ExportProductRow[]>
 }
 
 export interface IStockRepository {

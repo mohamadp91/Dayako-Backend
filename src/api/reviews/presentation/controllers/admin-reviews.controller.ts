@@ -3,9 +3,7 @@ import { Throttle } from '@nestjs/throttler'
 
 import { ok } from '@common/api'
 import { AdminOnly, ReqUser, Staff } from '@common/decorator'
-import { FILE_STORAGE } from '@common/di'
 import { ADMIN_THROTTLE, type AuthUser } from '@common/security'
-import type { IFileStorage } from '@common/storage'
 import { ZodValidationPipe } from '@common/validations'
 
 import {
@@ -54,16 +52,14 @@ export default class AdminReviewsController {
     @Inject(REPLY_TO_REVIEW) private readonly replyTo: IReplyToReview,
     @Inject(REMOVE_REPLY) private readonly removeReply: IRemoveReply,
     @Inject(DELETE_REVIEW) private readonly deleteReview: IDeleteReview,
-    @Inject(FILE_STORAGE) private readonly storage: IFileStorage,
   ) {}
-  private readonly imageUrl = (key: string) => this.storage.publicUrl(key)
   @Get()
   @Staff('support')
   async listController(@Query(listPipe) query: ListAdminReviewsQuery) {
     const { page, pageSize, ...filter } = query
     const result = await this.listReviews.execute(filter, { page, pageSize })
     return ok('REVIEWS_ADMIN_LIST_SUCCESS', 'common.reviews.adminListSuccess', {
-      items: result.items.map((item) => ReviewsPresenter.adminReview(item, this.imageUrl)),
+      items: result.items.map((item) => ReviewsPresenter.adminReview(item)),
       total: result.total,
       page: result.page,
       pageSize: result.pageSize,
@@ -75,7 +71,7 @@ export default class AdminReviewsController {
     return ok(
       'REVIEWS_ADMIN_SUCCESS',
       'common.reviews.adminSuccess',
-      ReviewsPresenter.adminReview(await this.getReview.execute(id), this.imageUrl),
+      ReviewsPresenter.adminReview(await this.getReview.execute(id)),
     )
   }
   @Post(':id/approve')
@@ -84,7 +80,7 @@ export default class AdminReviewsController {
     return ok(
       'REVIEWS_APPROVE_SUCCESS',
       'common.reviews.approveSuccess',
-      ReviewsPresenter.adminReview(await this.approve.execute(id, actor.id), this.imageUrl),
+      ReviewsPresenter.adminReview(await this.approve.execute(id, actor.id)),
     )
   }
   @Post(':id/reject')
@@ -97,10 +93,7 @@ export default class AdminReviewsController {
     return ok(
       'REVIEWS_REJECT_SUCCESS',
       'common.reviews.rejectSuccess',
-      ReviewsPresenter.adminReview(
-        await this.reject.execute(id, actor.id, body.reason),
-        this.imageUrl,
-      ),
+      ReviewsPresenter.adminReview(await this.reject.execute(id, actor.id, body.reason)),
     )
   }
   @Post(':id/dismiss-reports')
@@ -109,7 +102,7 @@ export default class AdminReviewsController {
     return ok(
       'REVIEWS_DISMISS_SUCCESS',
       'common.reviews.dismissSuccess',
-      ReviewsPresenter.adminReview(await this.dismiss.execute(id), this.imageUrl),
+      ReviewsPresenter.adminReview(await this.dismiss.execute(id)),
     )
   }
   @Post(':id/reply')
@@ -122,10 +115,7 @@ export default class AdminReviewsController {
     return ok(
       'REVIEWS_REPLY_SUCCESS',
       'common.reviews.replySuccess',
-      ReviewsPresenter.adminReview(
-        await this.replyTo.execute(id, actor.id, body.body),
-        this.imageUrl,
-      ),
+      ReviewsPresenter.adminReview(await this.replyTo.execute(id, actor.id, body.body)),
     )
   }
   @Delete(':id/reply')
@@ -134,7 +124,7 @@ export default class AdminReviewsController {
     return ok(
       'REVIEWS_REPLY_REMOVE_SUCCESS',
       'common.reviews.replyRemoveSuccess',
-      ReviewsPresenter.adminReview(await this.removeReply.execute(id), this.imageUrl),
+      ReviewsPresenter.adminReview(await this.removeReply.execute(id)),
     )
   }
   @Delete(':id')

@@ -122,7 +122,45 @@ export interface DeliveredItem {
 }
 export interface TopSeller {
   productId: string
+  name: string
   units: number
+  /** What was paid for the goods, in toman: the line totals added up. */
+  goods: number
+}
+
+export interface ExportOrderRow {
+  number: number
+  createdAt: Date
+  status: OrderStatus
+  paymentMethod: PaymentMethod
+  paymentStatus: PaymentStatus
+  itemsTotal: number
+  discountTotal: number
+  shippingFee: number
+  total: number
+  commissionAmount: number | null
+  couponCode: string | null
+  province: string
+  city: string
+  paidAt: Date | null
+  deliveredAt: Date | null
+}
+export interface ExportOrderRow {
+  number: number
+  createdAt: Date
+  status: OrderStatus
+  paymentMethod: PaymentMethod
+  paymentStatus: PaymentStatus
+  itemsTotal: number
+  discountTotal: number
+  shippingFee: number
+  total: number
+  commissionAmount: number | null
+  couponCode: string | null
+  province: string
+  city: string
+  paidAt: Date | null
+  deliveredAt: Date | null
 }
 export interface Paged<T> {
   items: T[]

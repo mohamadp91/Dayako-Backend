@@ -1,5 +1,3 @@
-import type { IFileStorage } from '@common/storage'
-
 import {
   AlreadyReviewedError,
   type IReviewRepository,
@@ -9,7 +7,6 @@ import {
   type ReviewProps,
 } from '../../../domain'
 import type { ISubmitReview, SubmitReviewCommand } from '../../interfaces'
-import { deletePhotos, verifyPhotos } from '../../photos'
 import type { IDeliveredItems, IReviewsSettings, IUserNames } from '../../ports'
 
 export default class SubmitReviewUseCase implements ISubmitReview {
@@ -17,15 +14,12 @@ export default class SubmitReviewUseCase implements ISubmitReview {
     private readonly reviews: IReviewRepository,
     private readonly delivered: IDeliveredItems,
     private readonly names: IUserNames,
-    private readonly storage: IFileStorage,
     private readonly settings: IReviewsSettings,
   ) {}
   async execute(userId: string, command: SubmitReviewCommand): Promise<ReviewProps> {
     const item = await this.delivered.find(userId, command.orderItemId)
     if (!item) throw new ReviewableItemNotFoundError()
     if (await this.reviews.findByOrderItemId(item.orderItemId)) throw new AlreadyReviewedError()
-    const photoKeys = command.photoKeys ?? []
-    await verifyPhotos(this.storage, this.settings, userId, photoKeys)
     const name = await this.names.find(userId)
     const review = Review.create({
       productId: item.productId,
@@ -37,13 +31,9 @@ export default class SubmitReviewUseCase implements ISubmitReview {
       rating: command.rating,
       title: command.title ?? null,
       body: command.body ?? null,
-      photoKeys,
       autoPublish: this.settings.autoPublish(),
     })
-    if ((await this.reviews.create(review)) === 'duplicate') {
-      await deletePhotos(this.storage, photoKeys)
-      throw new AlreadyReviewedError()
-    }
+    if ((await this.reviews.create(review)) === 'duplicate') throw new AlreadyReviewedError()
     return review.toProps()
   }
 }

@@ -23,12 +23,10 @@ import {
   type IDeleteMyReview,
   type IListMyReviews,
   type IListReviewableItems,
-  type IPresignReviewPhoto,
   type ISubmitReview,
   type IUpdateMyReview,
   LIST_MY_REVIEWS,
   LIST_REVIEWABLE_ITEMS,
-  PRESIGN_REVIEW_PHOTO,
   SUBMIT_REVIEW,
   UPDATE_MY_REVIEW,
 } from '../../application'
@@ -36,8 +34,6 @@ import {
   IdParamSchema,
   type PagingQuery,
   PagingQuerySchema,
-  type PresignPhotoBody,
-  PresignPhotoSchema,
   type SubmitReviewBody,
   SubmitReviewSchema,
   type UpdateReviewBody,
@@ -49,7 +45,6 @@ const idPipe = new ZodValidationPipe(IdParamSchema)
 const pagingPipe = new ZodValidationPipe(PagingQuerySchema)
 const submitPipe = new ZodValidationPipe(SubmitReviewSchema)
 const updatePipe = new ZodValidationPipe(UpdateReviewSchema)
-const presignPipe = new ZodValidationPipe(PresignPhotoSchema)
 
 @Controller('me/reviews')
 export default class MyReviewsController {
@@ -59,7 +54,6 @@ export default class MyReviewsController {
     @Inject(SUBMIT_REVIEW) private readonly submit: ISubmitReview,
     @Inject(UPDATE_MY_REVIEW) private readonly update: IUpdateMyReview,
     @Inject(DELETE_MY_REVIEW) private readonly remove: IDeleteMyReview,
-    @Inject(PRESIGN_REVIEW_PHOTO) private readonly presignPhoto: IPresignReviewPhoto,
     @Inject(FILE_STORAGE) private readonly storage: IFileStorage,
   ) {}
   private readonly imageUrl = (key: string) => this.storage.publicUrl(key)
@@ -70,15 +64,6 @@ export default class MyReviewsController {
     return ok('REVIEWS_PENDING_LIST_SUCCESS', 'common.reviews.pendingListSuccess', {
       items: items.map((item) => ReviewsPresenter.reviewable(item, this.imageUrl)),
     })
-  }
-  @Post('photos/presign')
-  @Authenticated()
-  async presignController(@Body(presignPipe) body: PresignPhotoBody, @ReqUser() actor: AuthUser) {
-    return ok(
-      'REVIEWS_PHOTO_PRESIGN_SUCCESS',
-      'common.reviews.photoPresignSuccess',
-      await this.presignPhoto.execute(actor.id, body),
-    )
   }
   @Get()
   @Authenticated()

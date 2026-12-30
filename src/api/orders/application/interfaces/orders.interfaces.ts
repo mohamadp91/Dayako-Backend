@@ -2,11 +2,14 @@ import type {
   CommissionOrder,
   CommissionQuery,
   DeliveredItem,
+  ExportOrderRow,
   OrderFilter,
   OrderPaymentInfo,
+  OrderStatus,
   Paged,
   PaymentMethod,
   PaymentOutcome,
+  TopSeller,
 } from '../../domain'
 import type { CartView } from '../cart-view'
 import type { OrderDetail, OrderSummaryView } from '../order-detail'
@@ -110,4 +113,28 @@ export interface IRefreshBestSellers {
 }
 export interface IListCommissionOrders {
   execute(query: CommissionQuery): Promise<CommissionOrder[]>
+}
+export interface OrderStatsView {
+  byStatus: Record<OrderStatus, number>
+  toShip: number
+  topProducts: TopSeller[]
+}
+export interface IGetOrderStats {
+  execute(range: { from: Date; to: Date }): Promise<OrderStatsView>
+}
+export interface ExportOrderRowView extends ExportOrderRow {
+  code: string
+}
+export interface IExportOrderRows {
+  execute(range: { from: Date; to: Date }, limit: number): Promise<ExportOrderRowView[]>
+}
+
+/** For the dashboard. */
+export interface IGetOrderStats {
+  execute(range: { from: Date; to: Date }): Promise<OrderStatsView>
+}
+
+/** For the dashboard. */
+export interface IExportOrderRows {
+  execute(range: { from: Date; to: Date }, limit: number): Promise<ExportOrderRowView[]>
 }

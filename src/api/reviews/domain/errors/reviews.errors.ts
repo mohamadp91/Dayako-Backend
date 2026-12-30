@@ -25,11 +25,6 @@ export class InvalidReviewError extends ValidationError {
     super({ message: 'errors.reviews.invalidReview', code: 'REVIEWS_INVALID_REVIEW' })
   }
 }
-export class InvalidReviewPhotoError extends ValidationError {
-  constructor() {
-    super({ message: 'errors.reviews.invalidPhoto', code: 'REVIEWS_INVALID_PHOTO' })
-  }
-}
 export class InvalidReviewTransitionError extends ConflictError {
   constructor() {
     super({ message: 'errors.reviews.invalidTransition', code: 'REVIEWS_INVALID_TRANSITION' })

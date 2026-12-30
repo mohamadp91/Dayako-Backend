@@ -95,4 +95,11 @@ export class TransactionRepository implements ITransactionRepository {
       .limit(limit)
     return rows.map((row) => PaymentTransaction.restore(row))
   }
+  async countRefundsWaiting(): Promise<number> {
+    const [row] = await this.db
+      .select({ total: count() })
+      .from(t)
+      .where(and(eq(t.refundRequired, true), isNull(t.refundedAt)))
+    return row?.total ?? 0
+  }
 }

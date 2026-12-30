@@ -54,3 +54,11 @@ export class OrderTotalTooLargeError extends ConflictError {
     super({ message: 'errors.orders.totalTooLarge', code: 'ORDERS_TOTAL_TOO_LARGE' })
   }
 }
+export class PaymentMethodDisabledError extends ConflictError {
+  constructor() {
+    super({
+      message: 'errors.orders.paymentMethodDisabled',
+      code: 'ORDERS_PAYMENT_METHOD_DISABLED',
+    })
+  }
+}

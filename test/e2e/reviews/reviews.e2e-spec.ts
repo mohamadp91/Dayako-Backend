@@ -1,8 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals'
 
-import { FILE_STORAGE } from '@common/di'
-import type { MemoryFileStorage } from '@common/storage'
-
 import {
   anonymousApi,
   createUserSession,
@@ -24,8 +21,6 @@ const ADDRESS = {
   addressLine: 'خیابان آزادی، پلاک ۱۰',
   postalCode: '1234567890',
 }
-const JPEG = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3])
-const TEXT = Uint8Array.from([0x68, 0x65, 0x6c, 0x6c, 0x6f])
 
 describe('Reviews (e2e)', () => {
   let ctx: TestContext
@@ -33,7 +28,6 @@ describe('Reviews (e2e)', () => {
   let editor: TestSession
   let support: TestSession
   let warehouse: TestSession
-  let storage: MemoryFileStorage
   const post = async (api: TestSession['api'], url: string, body?: object) => {
     const res = await api.post(url, body)
     expect([200, 201]).toContain(res.statusCode)
@@ -77,21 +71,10 @@ describe('Reviews (e2e)', () => {
     }
     return { session, orderItemId: order.items[0].id as string }
   }
-  const photo = async (session: TestSession, bytes = JPEG) => {
-    const signed = (
-      await session.api.post('/me/reviews/photos/presign', {
-        contentType: 'image/jpeg',
-        sizeBytes: bytes.length,
-      })
-    ).json().data
-    storage.put(signed.key, bytes)
-    return signed.key as string
-  }
   const publicReviews = async (slug: string, query = '') =>
     (await anonymousApi(ctx).get(`/products/${slug}/reviews${query}`)).json().data
   beforeAll(async () => {
     ctx = await testContextE2e()
-    storage = ctx.app.get<MemoryFileStorage>(FILE_STORAGE)
     admin = await createUserSession(ctx, 'admin')
     editor = await createUserSession(ctx, 'editor')
     support = await createUserSession(ctx, 'support')
@@ -159,30 +142,21 @@ describe('Reviews (e2e)', () => {
     expect((await publicReviews(item.slug)).summary.count).toBe(2)
   })
 
-  it('validates uploaded image signatures and cleans up invalid files', async () => {
+  it('takes text only and has no photo upload address', async () => {
     const item = await product()
     const { session, orderItemId } = await buyer(item)
-    const key = await photo(session, TEXT)
-    expectError(
-      await session.api.post('/me/reviews', { orderItemId, rating: 5, photoKeys: [key] }),
-      400,
-      'REVIEWS_INVALID_PHOTO',
-    )
-    expect(storage.has(key)).toBe(false)
-    const valid = await photo(session)
-    const review = await session.api.post('/me/reviews', {
-      orderItemId,
-      rating: 5,
-      photoKeys: [valid],
-    })
-    expect(review.statusCode).toBe(201)
-    expect(review.json().data.status).toBe('pending')
     expectValidationError(
-      await session.api.post('/me/reviews/photos/presign', {
-        contentType: 'text/html',
-        sizeBytes: 5,
-      }),
+      await session.api.post('/me/reviews', { orderItemId, rating: 5, photoKeys: [] }),
     )
+    expect(
+      (
+        await session.api.post('/me/reviews/photos/presign', {
+          contentType: 'image/jpeg',
+          sizeBytes: 10,
+        })
+      ).statusCode,
+    ).toBe(404)
+    expect((await session.api.post('/me/reviews', { orderItemId, rating: 5 })).statusCode).toBe(201)
   })
 
   it('supports votes, reports, replies, and staff moderation while protecting private fields', async () => {

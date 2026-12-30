@@ -1,5 +1,6 @@
 export { default as CreateSettlementUseCase } from './admin/create-settlement.usecase'
 export { default as GetCommissionReportUseCase } from './admin/get-commission-report.usecase'
+export { default as GetPaymentStatsUseCase } from './admin/get-payment-stats.usecase'
 export { default as GetSettlementUseCase } from './admin/get-settlement.usecase'
 export { default as ListSettlementsUseCase } from './admin/list-settlements.usecase'
 export { default as ListTransactionsUseCase } from './admin/list-transactions.usecase'

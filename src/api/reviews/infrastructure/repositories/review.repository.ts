@@ -43,7 +43,6 @@ export class ReviewRepository implements IReviewRepository {
         rating: p.rating,
         title: p.title,
         body: p.body,
-        photoKeys: p.photoKeys,
         status: p.status,
         moderationNote: p.moderationNote,
         moderatedBy: p.moderatedBy,
@@ -167,6 +166,13 @@ export class ReviewRepository implements IReviewRepository {
         .where(and(eq(x.reviewId, reviewId), isNull(x.resolvedAt)))
       await tx.update(r).set({ reportCount: 0 }).where(eq(r.id, reviewId))
     })
+  }
+  async queueCounts(): Promise<{ pending: number; reported: number }> {
+    const [pending, reported] = await Promise.all([
+      this.db.select({ n: count() }).from(r).where(eq(r.status, 'pending')),
+      this.db.select({ n: count() }).from(r).where(gt(r.reportCount, 0)),
+    ])
+    return { pending: pending[0]?.n ?? 0, reported: reported[0]?.n ?? 0 }
   }
   private async page(
     where: SQL | undefined,

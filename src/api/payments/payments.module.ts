@@ -4,6 +4,7 @@ import { OrdersModule } from '@api/orders/orders.module'
 import { DatabaseModule } from '@common/db'
 import { APP_CONFIG, CONFIG_PROVIDER } from '@common/di'
 
+import { GET_COMMISSION_REPORT, GET_PAYMENT_STATS } from './application'
 import {
   ConfigPaymentsSettings,
   createPaymentGateway,
@@ -34,5 +35,6 @@ import { AdminPaymentsController, PaymentReconcileJob, PaymentsController } from
     ...PaymentsUseCaseProviders,
     PaymentReconcileJob,
   ],
+  exports: [GET_COMMISSION_REPORT, GET_PAYMENT_STATS],
 })
 export class PaymentsModule {}

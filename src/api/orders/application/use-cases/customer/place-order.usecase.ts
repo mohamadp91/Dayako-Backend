@@ -9,6 +9,7 @@ import {
   Order,
   type OrderItemInput,
   OrderNotFoundError,
+  PaymentMethodDisabledError,
 } from '../../../domain'
 import type { IPlaceOrder } from '../../interfaces'
 import { loadDetail } from '../../order-detail'
@@ -35,6 +36,11 @@ export class PlaceOrderUseCase implements IPlaceOrder {
     const existing = await this.orders.findByIdempotencyKey(userId, command.idempotencyKey)
     if (existing)
       return { detail: await loadDetail(existing, this.shipping, this.settings), created: false }
+    const methodOn =
+      command.paymentMethod === 'cod'
+        ? this.settings.codEnabled()
+        : this.settings.onlinePaymentEnabled()
+    if (!methodOn) throw new PaymentMethodDisabledError()
     const lines = await this.carts.lines(userId)
     if (!lines.length) throw new CartEmptyError()
     const address = await this.addresses.findOwned(userId, command.addressId)
