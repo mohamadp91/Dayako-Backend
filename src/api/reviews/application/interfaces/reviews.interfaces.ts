@@ -1,5 +1,3 @@
-import type { PresignedUpload } from '@common/storage'
-
 import type {
   AdminReviewFilter,
   DeliveredItem,
@@ -26,7 +24,6 @@ export interface SubmitReviewCommand {
   rating: number
   title?: string | null
   body?: string | null
-  photoKeys?: string[]
 }
 export interface ISubmitReview {
   execute(userId: string, command: SubmitReviewCommand): Promise<ReviewProps>
@@ -42,17 +39,11 @@ export interface IUpdateMyReview {
   execute(
     userId: string,
     id: string,
-    patch: { rating?: number; title?: string | null; body?: string | null; photoKeys?: string[] },
+    patch: { rating?: number; title?: string | null; body?: string | null },
   ): Promise<ReviewProps>
 }
 export interface IDeleteMyReview {
   execute(userId: string, id: string): Promise<void>
-}
-export interface IPresignReviewPhoto {
-  execute(
-    userId: string,
-    command: { contentType: string; sizeBytes: number },
-  ): Promise<PresignedUpload & { key: string }>
 }
 export interface IAddHelpfulVote {
   execute(userId: string, reviewId: string): Promise<void>
@@ -83,6 +74,9 @@ export interface IReplyToReview {
 }
 export interface IRemoveReply {
   execute(id: string): Promise<ReviewProps>
+}
+export interface IGetReviewStats {
+  execute(): Promise<{ pending: number; reported: number }>
 }
 export interface IDeleteReview {
   execute(id: string): Promise<void>

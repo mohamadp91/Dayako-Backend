@@ -1,0 +1,5 @@
+export * from './block.repository'
+export * from './message.repository'
+export * from './page.repository'
+export * from './post.repository'
+export * from './post-category.repository'

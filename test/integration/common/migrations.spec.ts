@@ -46,6 +46,14 @@ describe('Database: migrations on PGlite (integration)', () => {
         'reviews_reviews',
         'reviews_votes',
         'reviews_reports',
+        'settings_entries',
+        'content_home_blocks',
+        'content_pages',
+        'content_contact_messages',
+        'content_post_categories',
+        'content_posts',
+        'requests_requests',
+        'requests_replies',
       ]),
     )
     await handle.close()

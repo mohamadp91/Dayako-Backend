@@ -2,6 +2,8 @@ import type { PresignedUpload } from '@common/storage'
 
 import type {
   AdminProductFilter,
+  CatalogStats,
+  ExportProductRow,
   ManualLabel,
   Paged,
   PriceChange,
@@ -70,6 +72,12 @@ export interface ProductRef {
 /** For the orders feature. */
 export interface ISetAutoBestSellers {
   execute(productIds: string[]): Promise<void>
+}
+export interface IGetCatalogStats {
+  execute(lowStockAt: number): Promise<CatalogStats>
+}
+export interface IExportProductRows {
+  execute(limit: number): Promise<ExportProductRow[]>
 }
 /** For the reviews feature. */
 export interface IFindPublicProduct {

@@ -8,6 +8,12 @@ import type { IOrdersSettings } from '../../application'
 @Injectable()
 export class ConfigOrdersSettings implements IOrdersSettings {
   constructor(@Inject(CONFIG_PROVIDER) private readonly config: ConfigProvider) {}
+  codEnabled(): boolean {
+    return true
+  }
+  onlinePaymentEnabled(): boolean {
+    return true
+  }
   paymentWindowMinutes() {
     const n = Number(this.raw('ORDERS_PAYMENT_WINDOW_MINUTES'))
     return Number.isInteger(n) && n > 0 ? n : 30

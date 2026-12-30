@@ -3,22 +3,18 @@ import { Inject, Injectable } from '@nestjs/common'
 import type { ConfigProvider } from '@common/configuration'
 import { CONFIG_PROVIDER } from '@common/di'
 
-import type { IReviewsSettings } from '../../application'
+import type { IContentSettings } from '../../application'
 
+const DEFAULT_MAX_IMAGE_BYTES = 5 * 1024 * 1024
+const DEFAULT_UPLOAD_URL_TTL_SECONDS = 300
 @Injectable()
-export class ConfigReviewsSettings implements IReviewsSettings {
+export class ConfigContentSettings implements IContentSettings {
   constructor(@Inject(CONFIG_PROVIDER) private readonly config: ConfigProvider) {}
-  autoPublish(): boolean {
-    const raw = this.config.getOptional('REVIEWS_AUTO_PUBLISH')?.trim().toLowerCase()
-    if (raw === undefined || raw === '') return true
-    if (['false', '0', 'no', 'off'].includes(raw)) return false
-    return true
-  }
-  maxPhotoBytes(): number {
-    return this.positive('REVIEWS_MAX_PHOTO_BYTES', 5 * 1024 * 1024)
+  maxImageBytes(): number {
+    return this.positive('CONTENT_MAX_IMAGE_BYTES', DEFAULT_MAX_IMAGE_BYTES)
   }
   uploadUrlTtlSeconds(): number {
-    return this.positive('REVIEWS_UPLOAD_URL_TTL_SECONDS', 300)
+    return this.positive('CONTENT_UPLOAD_URL_TTL_SECONDS', DEFAULT_UPLOAD_URL_TTL_SECONDS)
   }
   private positive(key: string, fallback: number): number {
     const raw = this.config.getOptional(key)?.trim()

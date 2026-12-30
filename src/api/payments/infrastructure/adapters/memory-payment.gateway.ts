@@ -26,8 +26,7 @@ export class MemoryPaymentGateway implements IPaymentGateway {
   async verify(input: { authority: string; amount: number }): Promise<GatewayVerification> {
     if (this.breaks.delete('verify')) throw new Error('The gateway is down')
     const entry = this.entries.get(input.authority)
-    if (!entry || entry.state !== 'approved' || entry.amount !== input.amount)
-      return { kind: 'not_paid' }
+    if (entry?.state !== 'approved' || entry.amount !== input.amount) return { kind: 'not_paid' }
     const first = entry.refId === null
     if (first) entry.refId = `REF-${++this.receipts}`
     return {

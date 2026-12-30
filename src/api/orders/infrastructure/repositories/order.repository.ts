@@ -27,10 +27,13 @@ import {
   type CommissionQuery,
   type CreateOrderResult,
   type DeliveredItem,
+  type ExportOrderRow,
   type IOrderRepository,
+  ORDER_STATUSES,
   Order,
   OrderConflictError,
   type OrderFilter,
+  type OrderStatus,
   type OrderSummary,
   type Paged,
   type TopSeller,
@@ -213,18 +216,70 @@ export class OrderRepository implements IOrderRepository {
     )
   }
 
-  async topSellers(query: { since: Date; limit: number; minUnits: number }): Promise<TopSeller[]> {
+  async topSellers(query: {
+    since: Date
+    until?: Date
+    limit: number
+    minUnits: number
+  }): Promise<TopSeller[]> {
+    const units = sql<number>`sum(${oi.quantity})::int`
     return this.db
-      .select({ productId: oi.productId, units: sql<number>`sum(${oi.quantity})::int` })
+      .select({
+        productId: oi.productId,
+        name: sql<string>`max(${oi.name})`,
+        units,
+        goods: sql<number>`sum(${oi.lineTotal})::int`,
+      })
       .from(oi)
       .innerJoin(o, eq(o.id, oi.orderId))
       .where(
-        and(notInArray(o.status, ['cancelled', 'pending_payment']), gte(o.createdAt, query.since)),
+        and(
+          notInArray(o.status, ['cancelled', 'pending_payment']),
+          gte(o.createdAt, query.since),
+          query.until ? lt(o.createdAt, query.until) : undefined,
+        ),
       )
       .groupBy(oi.productId)
       .having(sql`sum(${oi.quantity}) >= ${query.minUnits}`)
       .orderBy(desc(sql`sum(${oi.quantity})`), asc(oi.productId))
       .limit(query.limit)
+  }
+  async countByStatus(range?: { from: Date; to: Date }): Promise<Record<OrderStatus, number>> {
+    const rows = await this.db
+      .select({ status: o.status, n: count() })
+      .from(o)
+      .where(range ? and(gte(o.createdAt, range.from), lt(o.createdAt, range.to)) : undefined)
+      .groupBy(o.status)
+    const result = Object.fromEntries(ORDER_STATUSES.map((status) => [status, 0])) as Record<
+      OrderStatus,
+      number
+    >
+    for (const row of rows) result[row.status] = row.n
+    return result
+  }
+  async listForExport(range: { from: Date; to: Date }, limit: number): Promise<ExportOrderRow[]> {
+    return this.db
+      .select({
+        number: o.number,
+        createdAt: o.createdAt,
+        status: o.status,
+        paymentMethod: o.paymentMethod,
+        paymentStatus: o.paymentStatus,
+        itemsTotal: o.itemsTotal,
+        discountTotal: o.discountTotal,
+        shippingFee: o.shippingFee,
+        total: o.total,
+        commissionAmount: o.commissionAmount,
+        couponCode: o.couponCode,
+        province: sql<string>`${o.address}->>'province'`,
+        city: sql<string>`${o.address}->>'city'`,
+        paidAt: o.paidAt,
+        deliveredAt: o.deliveredAt,
+      })
+      .from(o)
+      .where(and(gte(o.createdAt, range.from), lt(o.createdAt, range.to)))
+      .orderBy(asc(o.createdAt), asc(o.id))
+      .limit(limit)
   }
   private async page(
     where: SQL | undefined,

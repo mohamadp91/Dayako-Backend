@@ -14,3 +14,4 @@ export const CREATE_SETTLEMENT = createToken<I.ICreateSettlement>('CREATE_SETTLE
 export const LIST_SETTLEMENTS = createToken<I.IListSettlements>('LIST_SETTLEMENTS')
 export const GET_SETTLEMENT = createToken<I.IGetSettlement>('GET_SETTLEMENT')
 export const PAY_SETTLEMENT = createToken<I.IPaySettlement>('PAY_SETTLEMENT')
+export const GET_PAYMENT_STATS = createToken<I.IGetPaymentStats>('GET_PAYMENT_STATS')

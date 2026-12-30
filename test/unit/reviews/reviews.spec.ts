@@ -23,17 +23,14 @@ const base = {
 
 describe('Reviews: rules', () => {
   it.each([
-    [5, 0, true, true],
-    [4, 0, true, true],
-    [3, 0, true, false],
-    [5, 1, true, false],
-    [5, 0, false, false],
-  ])(
-    'rating %i with %i photos, auto-publish %s: published at once = %s',
-    (rating, photos, auto, expected) => {
-      expect(shouldAutoPublish(rating, photos, auto)).toBe(expected)
-    },
-  )
+    [5, true, true],
+    [4, true, true],
+    [3, true, false],
+    [1, true, false],
+    [5, false, false],
+  ])('rating %i with auto-publish %s: published at once = %s', (rating, auto, expected) => {
+    expect(shouldAutoPublish(rating, auto)).toBe(expected)
+  })
   it.each([
     ['علی', 'رضایی', 'علی ر.'],
     ['  علی ', ' رضایی ', 'علی ر.'],
@@ -72,15 +69,12 @@ describe('Reviews: Review', () => {
       status: 'pending',
       publishedAt: null,
     })
-    expect(Review.create({ ...base, rating: 5, photoKeys: ['a.jpg'] }, NOW).status).toBe('pending')
     expect(Review.create({ ...base, rating: 5, autoPublish: false }, NOW).status).toBe('pending')
   })
   it.each([
     ['a rating of zero', { rating: 0 }],
     ['a rating of six', { rating: 6 }],
     ['a fractional rating', { rating: 4.5 }],
-    ['four photos', { rating: 5, photoKeys: ['a', 'b', 'c', 'd'] }],
-    ['the same photo twice', { rating: 5, photoKeys: ['a', 'a'] }],
   ])('refuses %s', (_label, extra) =>
     expect(() => Review.create({ ...base, ...extra }, NOW)).toThrow(InvalidReviewError),
   )

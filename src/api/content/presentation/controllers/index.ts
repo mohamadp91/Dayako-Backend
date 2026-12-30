@@ -1,0 +1,6 @@
+export { default as AdminBlogController } from './admin-blog.controller'
+export { default as AdminContentController } from './admin-content.controller'
+export { default as AdminMessagesController } from './admin-messages.controller'
+export { default as BlogController } from './blog.controller'
+export { default as ContactController } from './contact.controller'
+export { default as PublicContentController } from './public-content.controller'

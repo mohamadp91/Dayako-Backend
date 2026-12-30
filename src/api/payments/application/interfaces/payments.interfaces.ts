@@ -68,3 +68,6 @@ export interface IGetSettlement {
 export interface IPaySettlement {
   execute(id: string, reference: string): Promise<SettlementDetail>
 }
+export interface IGetPaymentStats {
+  execute(): Promise<{ refundsWaiting: number }>
+}

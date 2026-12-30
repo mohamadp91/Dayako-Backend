@@ -12,13 +12,12 @@ export class ReviewsPresenter {
   static summary(summary: RatingSummary) {
     return { ...summary }
   }
-  static publicReview(review: ReviewProps, imageUrl: ImageUrl) {
+  static publicReview(review: ReviewProps) {
     return {
       id: review.id,
       rating: review.rating,
       title: review.title,
       body: review.body,
-      photos: review.photoKeys.map(imageUrl),
       authorName: review.authorName,
       verifiedBuyer: true,
       helpfulCount: review.helpfulCount,
@@ -39,7 +38,6 @@ export class ReviewsPresenter {
       rating: review.rating,
       title: review.title,
       body: review.body,
-      photos: review.photoKeys.map(imageUrl),
       status: review.status,
       moderationNote: review.status === 'rejected' ? review.moderationNote : null,
       helpfulCount: review.helpfulCount,
@@ -59,7 +57,7 @@ export class ReviewsPresenter {
       deliveredAt: item.deliveredAt.toISOString(),
     }
   }
-  static adminReview(review: ReviewProps, imageUrl: ImageUrl) {
+  static adminReview(review: ReviewProps) {
     return {
       id: review.id,
       productId: review.productId,
@@ -70,7 +68,6 @@ export class ReviewsPresenter {
       rating: review.rating,
       title: review.title,
       body: review.body,
-      photos: review.photoKeys.map(imageUrl),
       status: review.status,
       moderationNote: review.moderationNote,
       moderatedBy: review.moderatedBy,

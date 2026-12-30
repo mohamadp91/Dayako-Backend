@@ -25,7 +25,9 @@ import { DATABASE } from '@common/di'
 
 import {
   type AdminProductFilter,
+  type CatalogStats,
   type CursorKey,
+  type ExportProductRow,
   type IProductQueryRepository,
   type ManualLabel,
   normalizeSearchText,
@@ -278,6 +280,48 @@ export class ProductQueryRepository implements IProductQueryRepository {
       .leftJoin(parent, eq(parent.id, cat.parentId))
       .leftJoin(br, eq(br.id, p.brandId))
       .where(and(visible(), inArray(p.id, ids)))
+  }
+
+  async stats(lowStockAt: number): Promise<CatalogStats> {
+    const [byStatus, empty, lowStock] = await Promise.all([
+      this.db.select({ status: p.status, n: count() }).from(p).groupBy(p.status),
+      this.db
+        .select({ n: count() })
+        .from(p)
+        .where(and(eq(p.status, 'published'), eq(p.stock, 0))),
+      this.db
+        .select({ id: p.id, slug: p.slug, name: p.name, stock: p.stock })
+        .from(p)
+        .where(and(eq(p.status, 'published'), gt(p.stock, 0), lte(p.stock, lowStockAt)))
+        .orderBy(asc(p.stock), asc(p.name), asc(p.id))
+        .limit(10),
+    ])
+    const counts = { published: 0, draft: 0, hidden: 0 }
+    for (const row of byStatus) counts[row.status] = row.n
+    return { ...counts, outOfStock: empty[0]?.n ?? 0, lowStock }
+  }
+
+  async listForExport(limit: number): Promise<ExportProductRow[]> {
+    return this.db
+      .select({
+        sku: p.sku,
+        partNumber: p.partNumber,
+        name: p.name,
+        categoryName: cat.name,
+        brandName: br.name,
+        price: p.price,
+        compareAtPrice: p.compareAtPrice,
+        stock: p.stock,
+        status: p.status,
+        isUniversal: p.isUniversal,
+        publishedAt: p.publishedAt,
+        createdAt: p.createdAt,
+      })
+      .from(p)
+      .innerJoin(cat, eq(cat.id, p.categoryId))
+      .leftJoin(br, eq(br.id, p.brandId))
+      .orderBy(asc(p.createdAt), asc(p.id))
+      .limit(limit)
   }
 
   async listFavorites(

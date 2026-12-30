@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { MAX_REVIEW_PHOTOS, REVIEW_SORTS, REVIEW_STATUSES } from '@api/reviews/domain'
+import { REVIEW_SORTS, REVIEW_STATUSES } from '@api/reviews/domain'
 import {
   normalizeLetters,
   pageSizeSchema,
@@ -25,9 +25,6 @@ const longText = (max: number) =>
     .min(1, 'errors.validation.requiredField')
     .max(max, 'errors.validation.tooBig')
     .transform(normalizeLetters)
-const photoKeys = z
-  .array(z.string(type).min(1).max(200, 'errors.validation.tooBig'), type)
-  .max(MAX_REVIEW_PHOTOS, 'errors.validation.tooBig')
 export const IdParamSchema = uuidSchema
 export const SlugParamSchema = slugSchema(160)
 export const ProductReviewsQuerySchema = z
@@ -47,9 +44,8 @@ export const SubmitReviewSchema = z
     rating,
     title: requiredText(120).nullable(),
     body: longText(2000).nullable(),
-    photoKeys,
   })
-  .partial({ title: true, body: true, photoKeys: true })
+  .partial({ title: true, body: true })
   .strict()
 export type SubmitReviewBody = z.output<typeof SubmitReviewSchema>
 export const UpdateReviewSchema = z
@@ -57,22 +53,11 @@ export const UpdateReviewSchema = z
     rating,
     title: requiredText(120).nullable(),
     body: longText(2000).nullable(),
-    photoKeys,
   })
   .partial()
   .strict()
   .refine(notEmpty, 'errors.validation.invalidInput')
 export type UpdateReviewBody = z.output<typeof UpdateReviewSchema>
-export const PresignPhotoSchema = z
-  .object({
-    contentType: z.enum(['image/jpeg', 'image/png', 'image/webp'], fieldValue),
-    sizeBytes: z
-      .number(type)
-      .int('errors.validation.invalidType')
-      .min(1, 'errors.validation.tooSmall'),
-  })
-  .strict()
-export type PresignPhotoBody = z.output<typeof PresignPhotoSchema>
 export const ReportSchema = z.object({ reason: requiredText(200) }).strict()
 export type ReportBody = z.output<typeof ReportSchema>
 export const ListAdminReviewsQuerySchema = z

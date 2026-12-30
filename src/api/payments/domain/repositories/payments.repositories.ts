@@ -17,6 +17,7 @@ export interface ITransactionRepository {
     paging: { page: number; pageSize: number },
   ): Promise<Paged<TransactionProps>>
   findPending(createdBefore: Date, limit: number): Promise<PaymentTransaction[]>
+  countRefundsWaiting(): Promise<number>
 }
 export interface ISettlementRepository {
   create(settlement: Settlement, orders: SettlementOrder[]): Promise<number>

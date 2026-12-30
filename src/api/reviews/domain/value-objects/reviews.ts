@@ -2,7 +2,6 @@ export const REVIEW_STATUSES = ['pending', 'published', 'rejected'] as const
 export type ReviewStatus = (typeof REVIEW_STATUSES)[number]
 export const REVIEW_SORTS = ['newest', 'helpful'] as const
 export type ReviewSort = (typeof REVIEW_SORTS)[number]
-export const MAX_REVIEW_PHOTOS = 3
 export const MIN_AUTO_PUBLISH_RATING = 4
 
 export interface ReviewProps {
@@ -16,7 +15,6 @@ export interface ReviewProps {
   rating: number
   title: string | null
   body: string | null
-  photoKeys: string[]
   status: ReviewStatus
   moderationNote: string | null
   moderatedBy: string | null
@@ -70,11 +68,8 @@ export interface ProductBrief extends ProductRef {
 }
 export type VoteResult = 'added' | 'exists'
 
-export const shouldAutoPublish = (
-  rating: number,
-  photoCount: number,
-  autoPublish: boolean,
-): boolean => autoPublish && rating >= MIN_AUTO_PUBLISH_RATING && photoCount === 0
+export const shouldAutoPublish = (rating: number, autoPublish: boolean): boolean =>
+  autoPublish && rating >= MIN_AUTO_PUBLISH_RATING
 
 export function maskName(firstName: string | null, lastName: string | null): string | null {
   const first = firstName?.trim()

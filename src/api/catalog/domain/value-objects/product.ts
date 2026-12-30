@@ -109,6 +109,33 @@ export interface ProductSnapshot {
   stock: number
   imageKey: string | null
 }
+export interface LowStockProduct {
+  id: string
+  slug: string
+  name: string
+  stock: number
+}
+export interface CatalogStats {
+  published: number
+  draft: number
+  hidden: number
+  outOfStock: number
+  lowStock: LowStockProduct[]
+}
+export interface ExportProductRow {
+  sku: string
+  partNumber: string | null
+  name: string
+  categoryName: string
+  brandName: string | null
+  price: number
+  compareAtPrice: number | null
+  stock: number
+  status: ProductStatus
+  isUniversal: boolean
+  publishedAt: Date | null
+  createdAt: Date
+}
 
 export interface ProductCard extends ProductSummary {
   labels: ProductLabel[]

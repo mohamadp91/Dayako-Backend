@@ -28,4 +28,5 @@ export interface IReviewRepository {
   removeVote(reviewId: string, userId: string): Promise<boolean>
   addReport(reviewId: string, userId: string, reason: string): Promise<VoteResult>
   dismissReports(reviewId: string): Promise<void>
+  queueCounts(): Promise<{ pending: number; reported: number }>
 }

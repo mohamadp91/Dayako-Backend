@@ -8,8 +8,10 @@ import {
   CREATE_SETTLEMENT,
   CreateSettlementUseCase,
   GET_COMMISSION_REPORT,
+  GET_PAYMENT_STATS,
   GET_SETTLEMENT,
   GetCommissionReportUseCase,
+  GetPaymentStatsUseCase,
   GetSettlementUseCase,
   LIST_SETTLEMENTS,
   LIST_TRANSACTIONS,
@@ -59,6 +61,7 @@ export const PaymentsUseCaseProviders: Provider[] = [
   provideClass(LIST_TRANSACTIONS, ListTransactionsUseCase, [TRANSACTION_REPOSITORY]),
   provideClass(REFUND_TRANSACTION, RefundTransactionUseCase, [TRANSACTION_REPOSITORY]),
   provideClass(GET_COMMISSION_REPORT, GetCommissionReportUseCase, [ORDER_SERVICE]),
+  provideClass(GET_PAYMENT_STATS, GetPaymentStatsUseCase, [TRANSACTION_REPOSITORY]),
   provideClass(PREVIEW_SETTLEMENT, PreviewSettlementUseCase, [
     ORDER_SERVICE,
     SETTLEMENT_REPOSITORY,

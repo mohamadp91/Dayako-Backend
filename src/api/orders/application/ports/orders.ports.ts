@@ -38,6 +38,10 @@ export interface IOrdersSettings {
   bestSellerMinUnits(): number
   /** 0 turns the job off. */
   bestSellerIntervalSeconds(): number
+  /** The shop can switch cash on delivery off. */
+  codEnabled(): boolean
+  /** Only new orders are affected when online payment is switched off. */
+  onlinePaymentEnabled(): boolean
 }
 
 export interface CouponQuote {

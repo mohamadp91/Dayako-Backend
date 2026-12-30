@@ -64,7 +64,8 @@
     "invalidTransition": "The order cannot move to that status from its current one.",
     "cannotCancel": "This order can no longer be cancelled by you. Please contact support.",
     "concurrentChange": "The order was changed at the same time. Please try again.",
-    "totalTooLarge": "The order total is too large."
+    "totalTooLarge": "The order total is too large.",
+    "paymentMethodDisabled": "This payment method is not available right now."
   },
   "promotions": {
     "couponNotFound": "This discount code does not exist.",
@@ -89,7 +90,6 @@
     "itemNotFound": "You can only review a product from an order that was delivered to you.",
     "alreadyReviewed": "You have already reviewed this product from this order.",
     "invalidReview": "The review is not valid.",
-    "invalidPhoto": "A photo is missing, too large, not an image, or too many were sent.",
     "invalidTransition": "The review cannot be changed to that state from its current one.",
     "ownReview": "You cannot do this on your own review."
   },
@@ -105,6 +105,37 @@
     "settlementNotFound": "The settlement was not found.",
     "nothingToSettle": "There are no delivered orders to settle in this period.",
     "settlementAlreadyPaid": "This settlement is already marked as paid."
+  },
+  "settings": {
+    "invalidValue": "This setting value is not valid.",
+    "unknownKey": "This setting does not exist.",
+    "integrationNotFound": "This connection does not exist.",
+    "integrationNotTestable": "This connection has no test.",
+    "mobileRequired": "A valid mobile number is needed for this test."
+  },
+  "content": {
+    "blockNotFound": "The block was not found.",
+    "pageNotFound": "The page was not found.",
+    "messageNotFound": "The message was not found.",
+    "invalidBlock": "The block is not valid for its kind: a slide needs a picture, a notice needs a text of at most 200 characters, a question needs an answer.",
+    "invalidPage": "The page needs a title and a text.",
+    "limit": "There are already as many of these as allowed.",
+    "invalidImage": "The picture is missing, too large, not a JPEG, PNG or WebP file, or already used elsewhere.",
+    "postNotFound": "The post was not found.",
+    "postCategoryNotFound": "The category was not found.",
+    "invalidPost": "A post needs a title and a text."
+  },
+  "requests": {
+    "notFound": "The request was not found.",
+    "limit": "You already have 10 requests open. Wait for an answer or cancel one.",
+    "closed": "This request is closed. Please send a new one.",
+    "invalidTransition": "This request cannot be changed to that state.",
+    "productExists": "A product was already created from this request.",
+    "tooManyReplies": "This request has reached its limit of messages."
+  },
+  "dashboard": {
+    "invalidRange": "The period must start before it ends, and be at most 366 days.",
+    "exportTooLarge": "There are too many rows to export. Choose a shorter period."
   },
   "session": {
     "unauthorized": "Please sign in to continue.",
